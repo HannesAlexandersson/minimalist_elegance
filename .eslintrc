@@ -3,14 +3,6 @@
   "rules": {
     "react-hooks/exhaustive-deps": "off",
     "react/display-name": "off"
-    // allow any
-    // "react/prop-types": "off",
-    // "react/no-unescaped-entities": "off",
-    // "react/no-unknown-property": "off",
-    // "react/no-children-prop": "off",
-    // "react/no-unstable-nested-components": "off",
-    // "react/no-unknown-prop": "off",
-    // "react/no-unsafe": "off",
-    // "react/no-unsafe-optional-chaining": "off",
+    
   }
 }
