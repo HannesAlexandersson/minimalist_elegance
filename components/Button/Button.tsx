@@ -19,7 +19,7 @@ const Button = ({
   // If the className is not provided, default to an empty string
   className = className || ''
   // Ensure that the variant and size are valid
-  const validVariants = ['primary', 'secondary', 'outlined-primary', 'outlined-secondary']
+  const validVariants = ['primary', 'secondary']
   const validSizes = ['sm', 'md', 'lg']
   if (!validVariants.includes(variant)) {
     console.warn(`Invalid variant "${variant}" provided. Defaulting to "primary".`)

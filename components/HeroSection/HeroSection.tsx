@@ -24,23 +24,23 @@ const Herosection = ( data: HeroProps ) => {
         />
       </div>
       <div className='absolute inset-0 flex flex-col items-center justify-center'>
-        <Typography variant="h1" className='text-primaryText font-poppins font-normal text-[64px] mb-4'>
+        <Typography variant="h1" className='text-primaryText font-poppins font-normal text-3xl md:text-4xl lg:text-[64px] mb-4'>
           {heroTitle}
         </Typography>
         <div className='mt-4 mb-6 max-w-2xl text-center'>
           <Divider variant="gradient" />
         </div>
           {heroText.json.content.map((item, index: number) => (
-        <Typography key={index} variant='p' className='text-secondaryText font-inria-sherif font-normal text-[32px] tracking-[2%] mb-8'>           
+        <Typography key={index} variant='p' className='text-secondaryText font-inria-sherif font-normal mb-8 text-lg text-wrap lg:text-[24px] lg:tracking-[1%] xl:text-[32px] xl:tracking-[2%] text-center'>           
             {item.content[0].value}
         </Typography>
           ))}
-        <div className='flex justify-center gap-4'>
+        <div className='flex flex-col justify-center gap-4 mt-24 lg:mt-12 lg:flex-row '>
           <Link href="/contact">
-            <Button variant="primary">{heroCtaPrimary}</Button>
+            <Button variant="primary" className='w-45'>{heroCtaPrimary}</Button>
           </Link>
           <Link href="/about">
-            <Button variant="secondary">{heroCtaSecondary}</Button>
+            <Button variant="secondary" className='w-45'>{heroCtaSecondary}</Button>
           </Link>
         </div>
       </div>
