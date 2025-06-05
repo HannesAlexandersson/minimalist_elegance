@@ -5,7 +5,6 @@ import { MenuContextProvider } from '@/context/MenuProvider';
 import apolloClient from '@/lib/apolloClient';
 import previewClient from '@/lib/previewClient';
 import { GET_FOOTER, GET_NAVBAR } from "@/queries";
-import { ContentfulLivePreview } from '@contentful/live-preview';
 import type { Metadata } from "next";
 import { Bebas_Neue, Inria_Serif, Poppins } from "next/font/google";
 import { draftMode } from 'next/headers';
@@ -89,10 +88,10 @@ export default async function RootLayout({
     socialMedia: data.footerSectionSocialMediaCollectionCollection?.items || []
   }
 
-        const navbarLogos = await client.query({
-          query: GET_NAVBAR,
-          variables: { preview: isEnabled }
-        })
+  const navbarLogos = await client.query({
+    query: GET_NAVBAR,
+    variables: { preview: isEnabled }
+  })
 const navbarData = {
   logo: navbarLogos.data.navbarLogotypeCollection?.items[0]?.logotype?.url || '',
    logoDark: navbarLogos.data.navbarLogotypeCollection?.items[0]?.logotypeDarkmode?.url || ''

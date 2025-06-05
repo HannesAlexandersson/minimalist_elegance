@@ -15,7 +15,9 @@
     "utils": "@/utils",
     "ui": "@/components/ui",
     "lib": "@/lib",
-    "hooks": "@/hooks"
+    "hooks": "@/hooks",
+    "queries": "@/queries",
+    "context": "@/context"
   },
   "iconLibrary": "material-symbols"
 }

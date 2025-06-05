@@ -1,7 +1,7 @@
-import Image from 'next/image'
-import Link from 'next/link'
-import Button from '@/components/Button/Button'
-import Typography from '@/components/Typography/Typography'
+import Button from '@/components/Button/Button';
+import Typography from '@/components/Typography/Typography';
+import Image from 'next/image';
+import Link from 'next/link';
 //import { ContentfulLivePreview } from '@contentful/live-preview'
 
  interface HeroProps {
@@ -23,10 +23,10 @@ const Herosection = ( data: HeroProps ) => {
   const { heroTitle, heroText, heroImage, heroCtaPrimary, heroCtaSecondary, sys } = data;
  
   return(
-    <section className='relative h-screen bg-black/30'>
+    <section className='relative h-screen bg-primaryBg'>
       
-      <div className='absolute inset-0 flex items-center justify-center'>  
-        <Typography variant="h1" className='text-white mb-4'>
+      <div className='absolute inset-0 flex flex-col items-center justify-center'>
+        <Typography variant="h1" className='text-primaryText font-inria-sherif mb-4'>
           {heroTitle}
         </Typography>
         <div className='flex justify-center gap-4'>

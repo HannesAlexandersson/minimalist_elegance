@@ -1,8 +1,8 @@
-import { draftMode } from 'next/headers'
-import { gql } from '@apollo/client'
 import apolloClient from '@/lib/apolloClient'
-import { ContentfulLivePreview } from '@contentful/live-preview'
 import previewClient from '@/lib/previewClient'
+import { gql } from '@apollo/client'
+import { ContentfulLivePreview } from '@contentful/live-preview'
+import { draftMode } from 'next/headers'
 
 import Herosection from '@/components/HeroSection/HeroSection'
 import Menu from '@/components/Navbar/Menu'
@@ -46,7 +46,7 @@ const heroData = data?.heroSectionCollection?.items[0]
   return (
     <>
       <Menu withBg={false} />
-      <main className='section-contain'>
+      <main>
         <Herosection
           heroTitle={heroData?.heroTitle}
           heroText={heroData?.heroText}
@@ -55,6 +55,9 @@ const heroData = data?.heroSectionCollection?.items[0]
           heroCtaSecondary={heroData?.heroCtaSecondary}
           sys={heroData?.sys}
         />
+        <div  className='section-contain'>
+          
+        </div>
       </main>
     </>
   )

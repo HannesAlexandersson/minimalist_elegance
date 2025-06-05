@@ -1,4 +1,5 @@
 {
+  "parser":"typescript",
   "arrowParens": "avoid",
   "bracketSpacing": true,
   "htmlWhitespaceSensitivity": "css",
