@@ -19,7 +19,7 @@ const Herosection = ( data: HeroProps ) => {
           alt={heroTitle}
           width={600}
           height={600}
-          className='object-center '
+          className='object-center z-10 '
           priority
         />
       </div>
@@ -44,7 +44,16 @@ const Herosection = ( data: HeroProps ) => {
           </Link>
         </div>
       </div>
-        
+      <div className='absolute bottom-1 w-full overflow-hidden'>
+        <Image
+          src="/images/wave.png"
+          alt="Background Image"
+          width={1400}
+          height={200}
+          className='w-full'
+          priority
+        />
+      </div>
     </section>
   );
 }

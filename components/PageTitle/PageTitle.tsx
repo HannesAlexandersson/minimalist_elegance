@@ -1,11 +1,11 @@
 import Divider from '@/components/Divider/Divider'
-import Typography from '@/components/Typography/Typography'
 import Skeleton from '@/components/Skeleton/Skeleton'
-import { cva } from 'class-variance-authority'
+import Typography from '@/components/Typography/Typography'
 import { cn } from '@/utils/utils'
+import { cva } from 'class-variance-authority'
 import { PageTitleProps } from './PageTitle.types'
 
-const title = cva('flex flex-col gap-4 break-words py-20', {
+const title = cva('flex flex-col gap-4 break-words pt-20 pb-10', {
   variants: {
     variant: {
       light: 'text-white',
@@ -25,7 +25,7 @@ const PageTitle = ({ children, className, variant = 'dark', ...props }: PageTitl
       {...props}
     >
       {children}
-      <Divider className={cn({ 'bg-white': variant === 'light' })} />
+      <Divider variant='primary' />
     </Typography>
   )
 }
