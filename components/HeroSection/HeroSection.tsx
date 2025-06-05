@@ -4,27 +4,9 @@ import Typography from '@/components/Typography/Typography';
 import Image from 'next/image';
 import Link from 'next/link';
 //import { ContentfulLivePreview } from '@contentful/live-preview'
+import { HeroProps } from './HeroSection.types';
 
- interface HeroProps {
-  heroTitle: string;
-  heroText: {
-    json: {
-      content: Array<{
-        content: Array<{
-          value: string;
-        }>;
-      }>;
-    }
-  };
-  heroImage: {
-    url: string;
-  };
-  heroCtaPrimary: string;
-  heroCtaSecondary: string;
-  sys: {
-    __typename: string;
-  };
-}
+ 
 
 const Herosection = ( data: HeroProps ) => {
   const { heroTitle, heroText, heroImage, heroCtaPrimary, heroCtaSecondary } = data;

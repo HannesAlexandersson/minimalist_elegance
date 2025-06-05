@@ -1,12 +1,14 @@
 'use client'
 
+import Button from '@/components/Button/Button'
+import { MenuContext } from '@/context/MenuProvider'
+import useEventListener from '@/hooks/useEventListener'
+import pageLinks from '@/lib/pageLinks'
+import { cn, isBrowser } from '@/utils/utils'
 import Image from 'next/image'
 import Link from 'next/link'
-import Button from '@/components/Button/Button'
 import { useContext, useState } from 'react'
-import useEventListener from '@/hooks/useEventListener'
-import { cn, isBrowser } from '@/utils/utils'
-import { MenuContext } from '@/context/MenuProvider'
+import Typography from '../Typography/Typography'
 
 
 const Menu = ({ withBg = true, variant = 'light' }) => {
@@ -71,10 +73,10 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
     <>
       <nav
         className={cn(
-          'fixed inset-0 z-30 flex h-20 select-none items-center justify-between overflow-y-visible bg-transparent px-6 text-white transition-all duration-300 md:px-16 xl:px-16',
+          'fixed inset-0 z-30 flex h-20 select-none items-center justify-between overflow-y-visible bg-transparent px-4 text-white transition-all duration-300 md:px-6 xl:px-6',
           { 'opacity-0': !isNavDown },
           { 'bg-secondaryBg shadow-bottom': withBg || isNavBellow() },
-          { 'bg-black': variant === 'dark' },
+          { 'bg-primaryBgDark': variant === 'dark' },
         )}
       >
         <Link href={'/'}>
@@ -97,12 +99,20 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
             />
           )}
         </Link>
-        <div className='gap-4 hidden xl:flex'>
-          <Link href={'/'}>Hem</Link>
-          <Link href={'/tjanster'}>Tjänster</Link>
-          <Link href={'/kontakt'}>Om oss</Link>
-          <Link href={'/kontakt'}>Kontakt</Link>
-          
+        <div className='hidden xl:flex xl:pr-5 xl:py-5 xl:gap-5 xl:items-center xl:justify-center'>
+          {pageLinks.map((link) => (
+            <Link
+              key={link.path}
+              href={link.path}              
+            >
+              <Typography variant='p' className={cn('font-inria-sherif text-primaryText text-2xl font-normal transition-colors duration-300 hover:text-slate-900 hover:underline hover:underline-offset-4',
+              {'text-primaryBg': variant === 'dark' },
+              )}>
+                {link.title}
+              </Typography>
+            </Link>
+          ))}
+         
         </div>
       </nav>
       {/* on mobile show hamburger menu */}

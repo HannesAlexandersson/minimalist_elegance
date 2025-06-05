@@ -1,4 +1,9 @@
-const pageLinks = [
+type PageLinkProps = {
+  title: string;
+  path: string;
+}[];
+
+const pageLinks: PageLinkProps = [
   {
     title: 'Hem',
     path: '/',
