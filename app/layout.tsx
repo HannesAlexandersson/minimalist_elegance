@@ -7,6 +7,10 @@ import MenuList from '@/components/Navbar/MenuList'
 import { draftMode } from 'next/headers'
 import Script from 'next/script'
 import LivePreviewProvider from '@/context/LivePreviewProvider'
+import { ContentfulLivePreview } from '@contentful/live-preview'
+import { GET_FOOTER } from "@/queries/getFooter";
+import apolloClient from '@/lib/apolloClient'
+import previewClient from '@/lib/previewClient'
 
 //impport keywords from contenful
 //placeholder for customer specific keywords
@@ -72,6 +76,18 @@ export default async function RootLayout({
 }>) {
   // Await the draftMode promise to get isEnabled
   const { isEnabled } = await draftMode();
+  const client = isEnabled ? previewClient : apolloClient
+
+  const { data } = await client.query({
+    query: GET_FOOTER,
+    variables: { preview: isEnabled }
+  })
+
+  const footerData = {
+    sections: data.footerTextSectionsCollection?.items || [],
+    partners: data.footerPartnerSectionCollection?.items || [],
+    socialMedia: data.footerSectionSocialMediaCollectionCollection?.items || []
+  }
   return (
     <html lang='sv' className={`${poppins.variable} ${bebasNeue.variable} ${inriaSerif} antialiased`}>
        <body className={'max-w-[100vw] overflow-x-hidden'}>
@@ -81,7 +97,7 @@ export default async function RootLayout({
             {children}
           </LivePreviewProvider>
         </MenuContextProvider>
-        <Footer />
+        <Footer footerData={footerData} />
       </body>
       {isEnabled && <Script src='/live-preview.mjs' />}
     </html>
