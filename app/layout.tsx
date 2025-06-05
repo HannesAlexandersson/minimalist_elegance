@@ -1,16 +1,16 @@
+import Footer from '@/components/Footer/Footer';
+import MenuList from '@/components/Navbar/MenuList';
+import LivePreviewProvider from '@/context/LivePreviewProvider';
+import { MenuContextProvider } from '@/context/MenuProvider';
+import apolloClient from '@/lib/apolloClient';
+import previewClient from '@/lib/previewClient';
+import { GET_FOOTER, GET_NAVBAR } from "@/queries";
+import { ContentfulLivePreview } from '@contentful/live-preview';
 import type { Metadata } from "next";
-import { Poppins, Bebas_Neue, Inria_Serif } from "next/font/google";
+import { Bebas_Neue, Inria_Serif, Poppins } from "next/font/google";
+import { draftMode } from 'next/headers';
+import Script from 'next/script';
 import "./globals.css";
-import Footer from '@/components/Footer/Footer'
-import { MenuContextProvider } from '@/context/MenuProvider'
-import MenuList from '@/components/Navbar/MenuList'
-import { draftMode } from 'next/headers'
-import Script from 'next/script'
-import LivePreviewProvider from '@/context/LivePreviewProvider'
-import { ContentfulLivePreview } from '@contentful/live-preview'
-import { GET_FOOTER } from "@/queries/getFooter";
-import apolloClient from '@/lib/apolloClient'
-import previewClient from '@/lib/previewClient'
 
 //impport keywords from contenful
 //placeholder for customer specific keywords
@@ -88,10 +88,19 @@ export default async function RootLayout({
     partners: data.footerPartnerSectionCollection?.items || [],
     socialMedia: data.footerSectionSocialMediaCollectionCollection?.items || []
   }
+
+        const navbarLogos = await client.query({
+          query: GET_NAVBAR,
+          variables: { preview: isEnabled }
+        })
+const navbarData = {
+  logo: navbarLogos.data.navbarLogotypeCollection?.items[0]?.logotype?.url || '',
+   logoDark: navbarLogos.data.navbarLogotypeCollection?.items[0]?.logotypeDarkmode?.url || ''
+}
   return (
     <html lang='sv' className={`${poppins.variable} ${bebasNeue.variable} ${inriaSerif} antialiased`}>
        <body className={'max-w-[100vw] overflow-x-hidden'}>
-       <MenuContextProvider>
+       <MenuContextProvider navbarData={navbarData}>
           <MenuList />
           <LivePreviewProvider isEnabled={isEnabled}>
             {children}

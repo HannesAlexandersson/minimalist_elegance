@@ -15,7 +15,7 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
     throw new Error('Menu must be used within a MenuContextProvider');
   }
   
-  const { showMenu, toggle } = context;
+  const { showMenu, toggle, navbarData } = context;
   const [isNavDown, setIsNavDown] = useState(true)
   const [scrollPos, setScrollPos] = useState(0)
 
@@ -71,17 +71,17 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
     <>
       <nav
         className={cn(
-          'fixed inset-0 z-30 flex h-20 select-none items-center justify-between overflow-y-visible bg-transparent px-6 text-white transition-all duration-300 xl:px-16',
+          'fixed inset-0 z-30 flex h-20 select-none items-center justify-between overflow-y-visible bg-transparent px-6 text-white transition-all duration-300 md:px-16 xl:px-16',
           { 'opacity-0': !isNavDown },
-          { 'bg-white shadow-bottom': withBg || isNavBellow() },
+          { 'bg-secondaryBg shadow-bottom': withBg || isNavBellow() },
           { 'bg-black': variant === 'dark' },
         )}
       >
         <Link href={'/'}>
-        {/* Add navbar logo to /public/logos/filename */}
+        
           { variant === 'dark' ? (
             <Image
-              src={'/logos/placeHolderLogo.png'}
+              src={navbarData.logoDark}
               alt='corporate logo'
               width={200 / 1.1}
               height={36 / 1.1}
@@ -89,7 +89,7 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
             />
           ) : (
             <Image
-              src={'/logos/placeHolderLogo.png'}
+              src={navbarData.logo}
               alt='corporate logo'
               width={200 / 1.1}
               height={36 / 1.1}
@@ -97,7 +97,7 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
             />
           )}
         </Link>
-        <div className='flex gap-4'>
+        <div className='gap-4 hidden xl:flex'>
           <Link href={'/'}>Hem</Link>
           <Link href={'/tjanster'}>Tjänster</Link>
           <Link href={'/kontakt'}>Om oss</Link>
@@ -109,7 +109,7 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
       <Button
         onClick={handleToggle}
         className={cn(
-          'fixed right-6 top-10 z-50 flex h-10 w-10 -translate-y-1/2 flex-col items-center justify-center gap-1 p-0 transition-opacity duration-300 hover:bg-black xl:right-16',
+          'fixed right-6 top-10 z-50 flex h-10 w-10 -translate-y-1/2 flex-col items-center justify-center gap-1 p-0 transition-opacity duration-300 hover:bg-black xl:right-16 xl:hidden', 
           { 'bg-transparent hover:bg-transparent': !withBg && !isNavBellow() },
           { 'cursor-default opacity-0': !isNavDown },
         )}
@@ -120,7 +120,7 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
         <div className={cn('hamburger-line', { 'line-1': showMenu })} />
         <div className={cn('hamburger-line', { 'line-2': showMenu })} />
         <div className={cn('hamburger-line', { 'line-3': showMenu })} />
-      </Button>
+      </Button>   
     </>
   )
 }
