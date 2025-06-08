@@ -8,27 +8,25 @@ import Herosection from '@/components/HeroSection/HeroSection'
 import Menu from '@/components/Navbar/Menu'
 
 const GET_DATA = gql`
- query GetData($preview: Boolean) {
-  heroSectionCollection(limit: 1, preview: $preview) {
-    items {
-      heroTitle
-      heroText {
-        json
-      }
-      heroImage {
-        url
-      }
-      heroCtaPrimary
-      heroCtaSecondary
-      sys {
-        __typename
+  query GetData($preview: Boolean) {
+    heroSectionCollection(limit: 1, preview: $preview) {
+      items {
+        heroTitle
+        heroText {
+          json
+        }
+        heroImage {
+          url
+        }
+        heroCtaPrimary
+        heroCtaSecondary
+        sys {
+          __typename
+        }
       }
     }
   }
-}
 `
-
-
 
 export default async function Home() {
   const { isEnabled } = await draftMode()
@@ -38,14 +36,14 @@ export default async function Home() {
     query: GET_DATA,
     variables: {
       preview: isEnabled,
-    }   
+    },
   })
 
-const heroData = data?.heroSectionCollection?.items[0]
- 
+  const heroData = data?.heroSectionCollection?.items[0]
+
   return (
     <>
-      <Menu withBg={false} />
+      <Menu withBg={true} />
       <main>
         <Herosection
           heroTitle={heroData?.heroTitle}
@@ -55,11 +53,8 @@ const heroData = data?.heroSectionCollection?.items[0]
           heroCtaSecondary={heroData?.heroCtaSecondary}
           sys={heroData?.sys}
         />
-        <div  className='section-contain'>
-          
-        </div>
+        <div className='section-contain'></div>
       </main>
     </>
   )
 }
-
