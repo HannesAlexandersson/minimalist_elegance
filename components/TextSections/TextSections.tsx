@@ -54,7 +54,7 @@ const TextBlock: React.FC<TextBlockProps> & {
       <div className='flex flex-col gap-6'>
         <Typography
           {...ContentfulLivePreview.getProps({
-            assetId: logo?.sys?.id ?? '',
+            assetId: block?.sys?.id ?? '',
             fieldId: 'logos',
             locale: 'en-US',
           })}
@@ -64,7 +64,7 @@ const TextBlock: React.FC<TextBlockProps> & {
         </Typography>
         <article
           {...ContentfulLivePreview.getProps({
-            assetId: logo?.sys?.id ?? '',
+            assetId: block?.sys?.id ?? '',
             fieldId: 'logos',
             locale: 'en-US',
           })}
@@ -87,7 +87,7 @@ const TextBlock: React.FC<TextBlockProps> & {
           quality={80}
           className='aspect-square h-full rounded-lg object-cover object-center'
           {...ContentfulLivePreview.getProps({
-            assetId: logo?.sys?.id ?? '',
+            assetId: block?.sys?.id ?? '',
             fieldId: 'logos',
             locale: 'en-US',
           })}
