@@ -1,9 +1,8 @@
-import { BLOCKS, MARKS, INLINES, Node } from '@contentful/rich-text-types'
-import Link from 'next/link'
 import Typography from '@/components/Typography/Typography'
+import { BLOCKS, INLINES, MARKS, Node } from '@contentful/rich-text-types'
 import Image from 'next/image'
+import Link from 'next/link'
 import { ReactNode } from 'react'
-
 
 export const richTextOptions = {
   renderNode: {
@@ -83,7 +82,7 @@ export const richTextOptions = {
         </ol>
       )
     },
-    [BLOCKS.QUOTE]: (node: Node, children: string) => {
+    [BLOCKS.QUOTE]: (node: Node, children: ReactNode) => {
       return (
         <Typography
           variant='blockquote'
@@ -107,12 +106,17 @@ export const richTextOptions = {
     [BLOCKS.HR]: () => {
       return <hr className='my-4' />
     },
-   
   },
   renderMark: {
-    [MARKS.BOLD]: (text:ReactNode) => <span className={'font-bold'}>{text}</span>,
-    [MARKS.ITALIC]: (text:ReactNode) => <span className={'italic'}>{text}</span>,
-    [MARKS.UNDERLINE]: (text:ReactNode) => <span className={'underline'}>{text}</span>,
+    [MARKS.BOLD]: (text: ReactNode) => (
+      <span className={'font-bold'}>{text}</span>
+    ),
+    [MARKS.ITALIC]: (text: ReactNode) => (
+      <span className={'italic'}>{text}</span>
+    ),
+    [MARKS.UNDERLINE]: (text: ReactNode) => (
+      <span className={'underline'}>{text}</span>
+    ),
   },
   preserveWhitespace: true,
 }
