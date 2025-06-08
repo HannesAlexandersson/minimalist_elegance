@@ -5,6 +5,7 @@ import { ContentfulLivePreview } from '@contentful/live-preview'
 import { draftMode } from 'next/headers'
 
 import Herosection from '@/components/HeroSection/HeroSection'
+import LogoSliderSection from '@/components/LogoSliderSection/LogoSliderSection'
 import Menu from '@/components/Navbar/Menu'
 
 const GET_DATA = gql`
@@ -53,7 +54,9 @@ export default async function Home() {
           heroCtaSecondary={heroData?.heroCtaSecondary}
           sys={heroData?.sys}
         />
-        <div className='section-contain'></div>
+        <div className='section-contain'>
+          <LogoSliderSection />
+        </div>
       </main>
     </>
   )
