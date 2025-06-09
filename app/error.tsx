@@ -1,9 +1,9 @@
 'use client'
 
-import PageTitle from '@/components/PageTitle/PageTitle'
-import Typography from '@/components/Typography/Typography'
 import Button from '@/components/Button/Button'
 import Menu from '@/components/Navbar/Menu'
+import PageTitle from '@/components/PageTitle/PageTitle'
+import Typography from '@/components/Typography/Typography'
 import { OctagonX } from 'lucide-react'
 import Link from 'next/link'
 
@@ -19,20 +19,24 @@ export default function Error({ error, reset }: ErrorProps) {
   return (
     <>
       <Menu />
-      <main className='section-contain mt-20 min-h-screen'>
+      <main className='section-contain min-h-screen'>
         <PageTitle>FEL</PageTitle>
-        <section className='mx-auto my-16 flex max-w-[500px] flex-col items-center gap-4 text-center md:my-32'>
-          <OctagonX size={200} />
+        <section className='mx-auto my-12 flex max-w-[500px] flex-col items-center gap-2 text-center md:mt-16'>
+          <OctagonX size={200} color='secondaryAccent' />
           <Typography variant='h3'>Sidan kunde inte laddas</Typography>
           <Typography className={'text-center'}>
             Ett fel uppstod och sidan laddades inte ordentligt. Testa att ladda
             om sidan med knappen eller återgå till startsidan.
           </Typography>
           <div className='mt-8 flex w-full flex-col gap-4 sm:flex-row'>
-            <Button className={'grow text-center'}>
+            <Button variant='primary' className={'grow text-center'}>
               <Link href={'/'}>Gå tillbaka hem</Link>
             </Button>
-            <Button className={'grow'} onClick={() => reset()}>
+            <Button
+              variant='secondary'
+              className={'grow'}
+              onClick={() => reset()}
+            >
               Ladda om sidan
             </Button>
           </div>

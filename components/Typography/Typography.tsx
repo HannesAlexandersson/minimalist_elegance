@@ -12,6 +12,7 @@ const typographyVariants = cva('leading-normal', {
       h5: 'text-md font-medium md:text-lg',
       h6: 'text-md font-medium',
       p: 'font-normal',
+      blockquote: 'border-l-4 pl-4 italic text-gray-600',
     },
     size: {
       sm: '',

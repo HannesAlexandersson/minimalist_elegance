@@ -1,174 +1,150 @@
 @import "tailwindcss";
-@import "tailwindcss/preflight";
-
-@tailwind utilities;
 
 
-:root {
-  --primaryBg: #E8EBF4;
-  --background: #FEFEFE;
-  --foreground: #171717;
+@theme {
+  --color-primaryBg: #E8EBF4;
+  --color-secondaryBg: #FEFEFE;
+  --color-primaryBgDark: #17293f;
+  --color-secondaryBgDark: #444445;
 
-  --header: #313E4E;
-  --defaultFontClr: #84898C;
+  --color-primaryText: #313E4E;
+  --color-secondaryText: #84898C;
 
-  --primaryAccent:  #3F85C2;
+  --color-primaryAccent: #5799D5;
+  --color-secondaryAccent: #3F85C2;
+
+  --font-poppins: 'Poppins', sans-serif;
+  --font-bebas: 'Bebas Neue', sans-serif;
+  --font-inria-sherif: 'Inria Serif', serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@utility text-balance {
+  text-wrap: balance;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@utility hamburger-line {
+  height: 2px;
+  width: calc(var(--spacing) * 5);
+  transform-origin: right;
+  border-radius: calc(infinity * 1px);
+  background-color: var(--secondaryBg);
+  transition-property: all;
+  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration, var(--default-transition-duration)
+      /* 150ms */
+    );
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility line-1 {
+  width: calc(var(--spacing) * 5);
+  rotate: calc(45deg * -1)
+    /* -45deg */
+  ;
+  transform: translateY(-1px)
 }
+
+@utility line-2 {
+  width: 0;
+  opacity: 0;
+}
+
+@utility line-3 {
+  width: calc(var(--spacing) * 5);
+  rotate: calc(45deg * 1)
+    /* 45deg */
+  ;
+  transform: translateY(1px);
+}
+
+@utility section-contain {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1440px;
+  padding-left: calc(var(--spacing) * 6);
+  padding-right: calc(var(--spacing) * 6);
+}
+
+@utility frosted-glass {
+  background: var(--yt-frosted-glass-desktop);
+  backdrop-filter: blur(48px);
+  height: 112px;
+}
+
+@utility frosted-glass-wrapper {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 2018;
+  height: 56px;
+}
+
+/* @utility primaryBg {
+  background-color: var(--primaryBg);
+}
+@utility secondaryBg {
+  background-color: var(--secondaryBg);
+}
+@utility primaryBgDark {
+  background-color: var(--primaryBgDark);
+}
+@utility secondaryBgDark {
+  background-color: var(--secondaryBgDark);
+}
+@utility primaryText {
+  color: var(--primaryText);
+}
+@utility secondaryText {
+  color: var(--secondaryText);
+}
+@utility primaryAccent {
+  color: var(--primaryAccent);
+}
+@utility secondaryAccent {
+  color: var(--secondaryAccent);
+}
+@utility font-poppins {
+  font-family: var(--font-poppins);
+}
+@utility font-bebas {
+  font-family: var(--font-bebas);
+}
+@utility font-inria-sherif {
+  font-family: var(--font-inria-sherif);
+} */
 
 @layer components {
-  .hamburger-line {
-    @apply h-[2px] w-5 origin-right rounded-full bg-white transition-all duration-300;
-  }
 
-  .line-1 {
-    @apply w-line-width -translate-y-[1px] -rotate-45;
-  }
-
-  .line-2 {
-    @apply w-0 opacity-0;
-  }
-
-  .line-3 {
-    @apply w-line-width translate-y-[1px] rotate-45;
-  }
-
-  .section-contain {
-    @apply mx-auto max-w-[1440px] px-6 md:px-16;
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function)
+        /* cubic-bezier(0.4, 0, 0.2, 1) */
+      );
+    transition-duration: var(--tw-duration, var(--default-transition-duration)
+        /* 150ms */
+      );
   }
 }
+
+
 
 @layer base {
   :root {
+    --primaryBg: #E8EBF4;
+    --secondaryBg: #FEFEFE;
+    --primaryBgDark: #17293f;
+    --secondaryBgDark: #444445;
 
-    --background: 0 0% 100%;
+    --primaryText: #313E4E;
+    --secondaryText: #84898C;
 
-    --foreground: 222.2 84% 4.9%;
+    --primaryAccent: #043b6e;
+    --secondaryAccent: #4187C4;
 
-    --card: 0 0% 100%;
+    --font-poppins: 'Poppins', sans-serif;
+    --font-bebas: 'Bebas Neue', sans-serif;
+    --font-inria-sherif: 'Inria Serif', serif;
 
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-
-    --input: 214.3 31.8% 91.4%;
-
-    --ring: 222.2 84% 4.9%;
-
-    --chart-1: 12 76% 61%;
-
-    --chart-2: 173 58% 39%;
-
-    --chart-3: 197 37% 24%;
-
-    --chart-4: 43 74% 66%;
-
-    --chart-5: 27 87% 67%;
-
-    --radius: 0.5rem
-  }
-  .dark {
-
-    --background: 222.2 84% 4.9%;
-
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-
-    --input: 217.2 32.6% 17.5%;
-
-    --ring: 212.7 26.8% 83.9%;
-
-    --chart-1: 220 70% 50%;
-
-    --chart-2: 160 60% 45%;
-
-    --chart-3: 30 80% 55%;
-
-    --chart-4: 280 65% 60%;
-
-    --chart-5: 340 75% 55%
-  }
-}
-
-
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
+    --yt-frosted-glass-desktop: rgba(15, 15, 15, 0.8);
+    --yt-frosted-glass-mobile: rgba(15, 15, 15, 0.7);
   }
 }

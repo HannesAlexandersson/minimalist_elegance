@@ -1,37 +1,63 @@
-/* import { draftMode } from 'next/headers'
-import { gql } from '@apollo/client'
 import apolloClient from '@/lib/apolloClient'
+import previewClient from '@/lib/previewClient'
+import { gql } from '@apollo/client'
 import { ContentfulLivePreview } from '@contentful/live-preview'
-import previewClient from '@/lib/previewClient' */
+import { draftMode } from 'next/headers'
 
 import Herosection from '@/components/HeroSection/HeroSection'
+import LogoSliderSection from '@/components/LogoSliderSection/LogoSliderSection'
 import Menu from '@/components/Navbar/Menu'
 
-
-
+const GET_DATA = gql`
+  query GetData($preview: Boolean) {
+    heroSectionCollection(limit: 1, preview: $preview) {
+      items {
+        heroTitle
+        heroText {
+          json
+        }
+        heroImage {
+          url
+        }
+        heroCtaPrimary
+        heroCtaSecondary
+        sys {
+          __typename
+        }
+      }
+    }
+  }
+`
 
 export default async function Home() {
- // const { isEnabled } = await draftMode()
- // const client = isEnabled ? previewClient : apolloClient
+  const { isEnabled } = await draftMode()
+  const client = isEnabled ? previewClient : apolloClient
 
-  /* const { data } = await client.query({
+  const { data } = await client.query({
     query: GET_DATA,
     variables: {
       preview: isEnabled,
     },
-    next: { tags: ['hero'] },
-  }) */
+  })
 
-
- 
+  const heroData = data?.heroSectionCollection?.items[0]
 
   return (
     <>
-      <Menu withBg={false} />
+      <Menu withBg={true} />
       <main>
-        <Herosection />
+        <Herosection
+          heroTitle={heroData?.heroTitle}
+          heroText={heroData?.heroText}
+          heroImage={heroData?.heroImage}
+          heroCtaPrimary={heroData?.heroCtaPrimary}
+          heroCtaSecondary={heroData?.heroCtaSecondary}
+          sys={heroData?.sys}
+        />
+        <div className='section-contain'>
+          <LogoSliderSection />
+        </div>
       </main>
     </>
   )
 }
-

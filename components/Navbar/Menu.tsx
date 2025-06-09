@@ -1,25 +1,25 @@
 'use client'
 
+import Button from '@/components/Button/Button'
+import { MenuContext } from '@/context/MenuProvider'
+import useEventListener from '@/hooks/useEventListener'
+import pageLinks from '@/lib/pageLinks'
+import { cn, isBrowser } from '@/utils/utils'
 import Image from 'next/image'
 import Link from 'next/link'
-import Button from '@/components/Button/Button'
 import { useContext, useState } from 'react'
-import useEventListener from '@/hooks/useEventListener'
-import { cn, isBrowser } from '@/utils/utils'
-import { MenuContext } from '@/context/MenuProvider'
-
+import Typography from '../Typography/Typography'
 
 const Menu = ({ withBg = true, variant = 'light' }) => {
-  const context = useContext(MenuContext);
+  const context = useContext(MenuContext)
   if (!context) {
-    throw new Error('Menu must be used within a MenuContextProvider');
+    throw new Error('Menu must be used within a MenuContextProvider')
   }
-  
-  const { showMenu, toggle } = context;
+
+  const { showMenu, toggle, navbarData } = context
   const [isNavDown, setIsNavDown] = useState(true)
   const [scrollPos, setScrollPos] = useState(0)
 
-  
   const isNavBellow = () => {
     if (!isBrowser()) return false
 
@@ -59,29 +59,28 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
 
   useEventListener<KeyboardEvent>({
     event: 'keydown',
-    callback: handleKeyDown
-  });
-  
+    callback: handleKeyDown,
+  })
+
   useEventListener({
     event: 'scroll',
-    callback: handleScroll
-  });
+    callback: handleScroll,
+  })
 
   return (
     <>
       <nav
         className={cn(
-          'fixed inset-0 z-30 flex h-20 select-none items-center justify-between overflow-y-visible bg-transparent px-6 text-white transition-all duration-300 xl:px-16',
+          'fixed inset-0 z-30 flex h-20 items-center justify-between overflow-y-visible bg-transparent px-4 text-white transition-all duration-300 select-none md:px-6 xl:px-6',
           { 'opacity-0': !isNavDown },
-          { 'bg-white shadow-bottom': withBg || isNavBellow() },
-          { 'bg-black': variant === 'dark' },
+          { 'bg-secondaryBg shadow-lg': withBg || isNavBellow() },
+          { 'bg-primaryBgDark': variant === 'dark' },
         )}
       >
         <Link href={'/'}>
-        {/* Add navbar logo to /public/logos/filename */}
-          { variant === 'dark' ? (
+          {variant === 'dark' ? (
             <Image
-              src={'/logos/placeHolderLogo.png'}
+              src={navbarData.logoDark}
               alt='corporate logo'
               width={200 / 1.1}
               height={36 / 1.1}
@@ -89,7 +88,7 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
             />
           ) : (
             <Image
-              src={'/logos/placeHolderLogo.png'}
+              src={navbarData.logo}
               alt='corporate logo'
               width={200 / 1.1}
               height={36 / 1.1}
@@ -97,19 +96,27 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
             />
           )}
         </Link>
-        <div className='flex gap-4'>
-          <Link href={'/'}>Hem</Link>
-          <Link href={'/tjanster'}>Tjänster</Link>
-          <Link href={'/kontakt'}>Om oss</Link>
-          <Link href={'/kontakt'}>Kontakt</Link>
-          
+        <div className='hidden xl:flex xl:items-center xl:justify-center xl:gap-5 xl:py-5 xl:pr-5'>
+          {pageLinks.map(link => (
+            <Link key={link.path} href={link.path}>
+              <Typography
+                variant='p'
+                className={cn(
+                  'font-inria-sherif text-primaryText text-2xl font-normal transition-colors duration-300 hover:text-slate-900 hover:underline hover:underline-offset-4',
+                  { 'text-primaryBg': variant === 'dark' },
+                )}
+              >
+                {link.title}
+              </Typography>
+            </Link>
+          ))}
         </div>
       </nav>
       {/* on mobile show hamburger menu */}
       <Button
         onClick={handleToggle}
         className={cn(
-          'fixed right-6 top-10 z-50 flex h-10 w-10 -translate-y-1/2 flex-col items-center justify-center gap-1 p-0 transition-opacity duration-300 hover:bg-black xl:right-16',
+          'fixed top-10 right-6 z-50 flex h-10 w-10 -translate-y-1/2 flex-col items-center justify-center gap-1 p-0 transition-opacity duration-300 hover:bg-black xl:right-16 xl:hidden',
           { 'bg-transparent hover:bg-transparent': !withBg && !isNavBellow() },
           { 'cursor-default opacity-0': !isNavDown },
         )}
