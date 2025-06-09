@@ -116,7 +116,7 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
       <Button
         onClick={handleToggle}
         className={cn(
-          'fixed top-10 right-6 z-50 flex h-10 w-10 -translate-y-1/2 flex-col items-center justify-center gap-1 p-0 transition-opacity duration-300 hover:bg-black xl:right-16 xl:hidden',
+          'hover:bg-primaryAccent fixed top-10 right-6 z-50 flex h-10 w-10 -translate-y-1/2 flex-col items-center justify-center gap-1 p-0 transition-opacity duration-300 xl:right-16 xl:hidden',
           { 'bg-transparent hover:bg-transparent': !withBg && !isNavBellow() },
           { 'cursor-default opacity-0': !isNavDown },
         )}
