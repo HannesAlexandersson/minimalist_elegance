@@ -1,16 +1,21 @@
-import React from 'react'
 import { cn } from '@/utils/utils'
+import React from 'react'
+import type { DividerProps } from './Divider.types'
+import { dividerVariants } from './Divider.variants'
 
-const Divider = ({ className, ...props}: DividerProps,  ) => {
+
+const Divider = ({  
+  className,
+  variant = 'primary', // Default variant
+  ...props
+}: DividerProps) => {
   return (
-    <div
-      className={cn(' h-2 w-28 rounded-full bg-black', className)}
+    <div      
+      className={cn(dividerVariants({ variant, className }))}      
       {...props}
     />
+      
   )
 }
 
-interface DividerProps extends React.HTMLAttributes<HTMLDivElement> {
-  className?: string
-}
 export default Divider

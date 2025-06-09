@@ -1,0 +1,122 @@
+import Typography from '@/components/Typography/Typography'
+import { BLOCKS, INLINES, MARKS, Node } from '@contentful/rich-text-types'
+import Image from 'next/image'
+import Link from 'next/link'
+import { ReactNode } from 'react'
+
+export const richTextOptions = {
+  renderNode: {
+    [BLOCKS.PARAGRAPH]: (node: Node, children: ReactNode) => {
+      return (
+        <Typography variant='p' className={'my-1'}>
+          {children}
+        </Typography>
+      )
+    },
+    [BLOCKS.HEADING_1]: (node: Node, children: ReactNode) => {
+      return (
+        <Typography variant='h1' className={'my-4'}>
+          {children}
+        </Typography>
+      )
+    },
+    [BLOCKS.HEADING_2]: (node: Node, children: ReactNode) => {
+      return (
+        <Typography variant='h2' className={'my-3'}>
+          {children}
+        </Typography>
+      )
+    },
+    [BLOCKS.HEADING_3]: (node: Node, children: ReactNode) => {
+      return (
+        <Typography variant='h3' className={'my-2'}>
+          {children}
+        </Typography>
+      )
+    },
+    [BLOCKS.HEADING_4]: (node: Node, children: ReactNode) => {
+      return (
+        <Typography variant='h4' className={'my-1'}>
+          {children}
+        </Typography>
+      )
+    },
+    [BLOCKS.HEADING_5]: (node: Node, children: ReactNode) => {
+      return (
+        <Typography variant='h5' className={'my-1'}>
+          {children}
+        </Typography>
+      )
+    },
+    [BLOCKS.HEADING_6]: (node: Node, children: ReactNode) => {
+      return (
+        <Typography variant='h6' className={'my-1'}>
+          {children}
+        </Typography>
+      )
+    },
+    [INLINES.HYPERLINK]: (node: Node, children: ReactNode) => {
+      return (
+        <Link href={node.data.uri || ''} target='_blank' className='underline'>
+          {children}
+        </Link>
+      )
+    },
+    [INLINES.ENTRY_HYPERLINK]: (node: Node, children: ReactNode) => {
+      return (
+        <Link href={node.data.uri || ''} target='_blank' className='underline'>
+          {children}
+        </Link>
+      )
+    },
+    [BLOCKS.LIST_ITEM]: (node: Node, children: ReactNode) => {
+      return <li className='py-4'>{children}</li>
+    },
+    [BLOCKS.UL_LIST]: (node: Node, children: ReactNode) => {
+      return <ul className='[&>li]:list-disc'>{children}</ul>
+    },
+    [BLOCKS.OL_LIST]: (node: Node, children: ReactNode) => {
+      return (
+        <ol className='[&>li]:list-decimal marker:[&>li]:font-semibold'>
+          {children}
+        </ol>
+      )
+    },
+    [BLOCKS.QUOTE]: (node: Node, children: ReactNode) => {
+      return (
+        <Typography
+          variant='blockquote'
+          className='border-l-4 border-gray-500 pl-4'
+        >
+          {children}
+        </Typography>
+      )
+    },
+    [BLOCKS.EMBEDDED_ASSET]: (node: Node) => {
+      return (
+        <Image
+          src={node.data.target.fields.file.url}
+          alt={node.data.target.fields.title}
+        />
+      )
+    },
+    [BLOCKS.EMBEDDED_ENTRY]: (node: Node) => {
+      return <div>{node.data.target.fields.title}</div>
+    },
+    [BLOCKS.HR]: () => {
+      return <hr className='my-4' />
+    },
+  },
+  renderMark: {
+    [MARKS.BOLD]: (text: ReactNode) => (
+      <span className={'font-bold'}>{text}</span>
+    ),
+    [MARKS.ITALIC]: (text: ReactNode) => (
+      <span className={'italic'}>{text}</span>
+    ),
+    [MARKS.UNDERLINE]: (text: ReactNode) => (
+      <span className={'underline'}>{text}</span>
+    ),
+  },
+  preserveWhitespace: true,
+}

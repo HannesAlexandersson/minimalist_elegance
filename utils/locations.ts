@@ -3,12 +3,8 @@
 const locations = [
   {
     title: 'Göteborg',
-    address: 'Vallgatan 15, 411 16 Göteborg',
-  },
-  {
-    title: 'Stockholm',
-    address: 'Högbergsgatan 35, 116 20 Stockholm',
-  },
+    address: 'Munkebäcksgatan 23H, 416 53 Göteborg',
+  }  
 ]
 
 export default locations
