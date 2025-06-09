@@ -1,9 +1,10 @@
 import apolloClient from '@/lib/apolloClient'
 import previewClient from '@/lib/previewClient'
 import { gql } from '@apollo/client'
-import { ContentfulLivePreview } from '@contentful/live-preview'
+//import { ContentfulLivePreview } from '@contentful/live-preview'
 import { draftMode } from 'next/headers'
 
+import CardSection from '@/components/CardSection/CardSection'
 import Herosection from '@/components/HeroSection/HeroSection'
 import LogoSliderSection from '@/components/LogoSliderSection/LogoSliderSection'
 import Menu from '@/components/Navbar/Menu'
@@ -55,6 +56,7 @@ export default async function Home() {
           sys={heroData?.sys}
         />
         <div className='section-contain'>
+          <CardSection className='my-4 lg:my-6' />
           <LogoSliderSection />
         </div>
       </main>

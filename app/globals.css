@@ -1,3 +1,4 @@
+@layer theme, base, mui, components, utilities;
 @import "tailwindcss";
 
 
@@ -13,9 +14,9 @@
   --color-primaryAccent: #5799D5;
   --color-secondaryAccent: #3F85C2;
 
-  --font-poppins: 'Poppins', sans-serif;
-  --font-bebas: 'Bebas Neue', sans-serif;
-  --font-inria-sherif: 'Inria Serif', serif;
+  --font-poppins: 'Poppins';
+  --font-bebas: 'Bebas Neue';
+  --font-inria-sherif: 'Inria Serif';
 }
 
 @utility text-balance {
@@ -140,9 +141,9 @@
     --primaryAccent: #043b6e;
     --secondaryAccent: #4187C4;
 
-    --font-poppins: 'Poppins', sans-serif;
-    --font-bebas: 'Bebas Neue', sans-serif;
-    --font-inria-sherif: 'Inria Serif', serif;
+    --font-poppins: 'Poppins', 'Bebas Neue', sans-serif;
+    --font-bebas: 'Bebas Neue', 'Poppins', sans-serif;
+    --font-inria-sherif: 'Inria Serif', sans-serif;
 
     --yt-frosted-glass-desktop: rgba(15, 15, 15, 0.8);
     --yt-frosted-glass-mobile: rgba(15, 15, 15, 0.7);

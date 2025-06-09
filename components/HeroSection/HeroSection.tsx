@@ -36,12 +36,12 @@ const Herosection = (data: HeroProps) => {
           <Typography
             key={index}
             variant='p'
-            className='text-secondaryText font-inria-sherif mb-8 text-center text-lg font-normal text-wrap lg:text-[24px] lg:tracking-[1%] xl:text-[32px] xl:tracking-[2%]'
+            className='text-secondaryText mb-8 text-center text-lg font-normal text-wrap lg:text-[24px] lg:tracking-[1%] xl:text-[32px] xl:tracking-[2%]'
           >
             {item.content[0].value}
           </Typography>
         ))}
-        <div className='z-10 mt-18 flex flex-col justify-center gap-4 lg:mt-12 lg:flex-row'>
+        <div className='z-15 mt-20 flex flex-col justify-center gap-4 bg-none lg:mt-18 lg:flex-row'>
           <Link href='/contact'>
             <Button variant='primary' className='w-45'>
               {heroCtaPrimary}
@@ -54,7 +54,7 @@ const Herosection = (data: HeroProps) => {
           </Link>
         </div>
       </div>
-      <div className='absolute bottom-0 z-99 w-full overflow-hidden'>
+      <div className='absolute bottom-0 z-10 w-full overflow-hidden'>
         <Image
           src='/images/wave.png'
           alt='Background Image'
