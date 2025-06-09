@@ -102,11 +102,12 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
               <Typography
                 variant='p'
                 className={cn(
-                  'font-inria-sherif text-primaryText text-2xl font-normal transition-colors duration-300 hover:text-slate-900 hover:underline hover:underline-offset-4',
+                  'group font-inria-sherif text-primaryText relative text-2xl font-normal transition-colors duration-300 hover:text-slate-900',
                   { 'text-primaryBg': variant === 'dark' },
                 )}
               >
                 {link.title}
+                <span className='absolute inset-x-0 -bottom-px h-[2px] bg-gradient-to-r from-[#2F3BEA] to-[#B1159F] opacity-0 transition group-hover:opacity-100'></span>
               </Typography>
             </Link>
           ))}
