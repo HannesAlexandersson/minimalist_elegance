@@ -1,3 +1,4 @@
+@layer theme, base, mui, components, utilities;
 @import "tailwindcss";
 
 
@@ -13,9 +14,14 @@
   --color-primaryAccent: #5799D5;
   --color-secondaryAccent: #3F85C2;
 
-  --font-poppins: 'Poppins', sans-serif;
-  --font-bebas: 'Bebas Neue', sans-serif;
-  --font-inria-sherif: 'Inria Serif', serif;
+  --font-poppins: 'Poppins';
+  --font-bebas: 'Bebas Neue';
+  --font-inria-sherif: 'Inria Serif';
+
+  --quoteBg: linear-gradient(180deg, #6B62CC 0%, #9B53CC 50%, #CB43CB 100%);
+  --radialPink: #6B62CC;
+  --radialBlue: #9B53CC;
+  --radialPurple: #CB43CB;
 }
 
 @utility text-balance {
@@ -78,6 +84,11 @@
   height: 56px;
 }
 
+@utility quoteBg {
+  background: linear-gradient(180deg, #6B62CC 0%, #9B53CC 50%, #CB43CB 100%);
+  background-blend-mode: exclusion;
+}
+
 /* @utility primaryBg {
   background-color: var(--primaryBg);
 }
@@ -123,6 +134,19 @@
         /* 150ms */
       );
   }
+
+  .quoteBg {
+    background: linear-gradient(180deg, #6B62CC 0%, #9B53CC 50%, #CB43CB 100%);
+    background-blend-mode: exclusion;
+  }
+
+  .section-contain {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1440px;
+    padding-left: calc(var(--spacing) * 6);
+    padding-right: calc(var(--spacing) * 6);
+  }
 }
 
 
@@ -133,6 +157,10 @@
     --secondaryBg: #FEFEFE;
     --primaryBgDark: #17293f;
     --secondaryBgDark: #444445;
+    --quoteBg: linear-gradient(180deg, #6B62CC 0%, #9B53CC 50%, #CB43CB 100%);
+    --radialPink: #6B62CC;
+    --radialBlue: #9B53CC;
+    --radialPurple: #CB43CB;
 
     --primaryText: #313E4E;
     --secondaryText: #84898C;
@@ -140,11 +168,13 @@
     --primaryAccent: #043b6e;
     --secondaryAccent: #4187C4;
 
-    --font-poppins: 'Poppins', sans-serif;
-    --font-bebas: 'Bebas Neue', sans-serif;
-    --font-inria-sherif: 'Inria Serif', serif;
+    --font-poppins: 'Poppins', 'Bebas Neue', sans-serif;
+    --font-bebas: 'Bebas Neue', 'Poppins', sans-serif;
+    --font-inria-sherif: 'Inria Serif', sans-serif;
 
     --yt-frosted-glass-desktop: rgba(15, 15, 15, 0.8);
     --yt-frosted-glass-mobile: rgba(15, 15, 15, 0.7);
+
+
   }
 }

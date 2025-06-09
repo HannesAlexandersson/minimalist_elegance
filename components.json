@@ -7,6 +7,7 @@
     "config": "tailwind.config.ts",
     "css": "app/globals.css",
     "baseColor": "slate",
+    "baseFont": "Poppins",
     "cssVariables": true,
     "prefix": ""
   },
@@ -19,5 +20,5 @@
     "queries": "@/queries",
     "context": "@/context"
   },
-  "iconLibrary": "material-symbols"
+  "iconLibrary": "material-icons"
 }
