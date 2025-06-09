@@ -11,6 +11,10 @@ const config = {
   ],
   theme: {
     extend: {
+      backgroundImage: {
+        quoteBg:
+          'linear-gradient(180deg, #6B62CC 0%, #9B53CC 50%, #CB43CB 100%)',
+      },
       animation: {
         'infinite-scroll': 'infinite-scroll 25s linear infinite',
         showText: 'showText 0.5s 1s linear forwards',
@@ -50,6 +54,11 @@ const config = {
         secondaryText: '#84898C',
         primaryAccent: '#5799D5',
         secondaryAccent: '#3F85C2',
+        quoteBg:
+          'linear-gradient(180deg, #6B62CC 0%, #9B53CC 50%, #CB43CB 100%)',
+        radialPink: '#6B62CC',
+        radialBlue: '#9B53CC',
+        radialPurple: '#CB43CB',
       },
     },
   },
