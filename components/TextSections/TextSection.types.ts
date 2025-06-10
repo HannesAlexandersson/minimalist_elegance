@@ -15,9 +15,10 @@ export interface ImageProps {
 
 export interface BlockProps {
   sys?: ContentfulSys
-  title?: string
-  description?: { json: RichTextDocument }
-  image?: ImageProps
+  sectionTitle?: string
+  sectionText?: { json: RichTextDocument }
+  sectionImage?: ImageProps
+  order: number
 }
 
 export interface TextBlockProps extends React.HTMLAttributes<HTMLDivElement> {

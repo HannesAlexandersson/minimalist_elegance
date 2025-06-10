@@ -1,4 +1,3 @@
-import Divider from '@/components/Divider/Divider'
 import Skeleton from '@/components/Skeleton/Skeleton'
 import Typography from '@/components/Typography/Typography'
 import { cn } from '@/utils/utils'
@@ -45,7 +44,7 @@ const TextBlock: React.FC<TextBlockProps> & {
   return (
     <div
       className={cn(
-        'grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-10 md:group-data-[reverse="true"]:[&>div]:odd:order-2 md:[&>div]:even:order-2 md:group-data-[reverse="true"]:[&>div]:even:order-1 md:[&>img]:even:order-1',
+        'text-primaryText grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-10 md:group-data-[reverse="true"]:[&>div]:odd:order-2 md:[&>div]:even:order-2 md:group-data-[reverse="true"]:[&>div]:even:order-1 md:[&>img]:even:order-1',
         { 'text-white': variant === 'light' },
         className,
       )}
@@ -59,8 +58,9 @@ const TextBlock: React.FC<TextBlockProps> & {
             locale: 'en-US',
           })}
           variant='h2'
+          className='font-poppins text-primaryText'
         >
-          {block.title}
+          {block.sectionTitle}
         </Typography>
         <article
           {...ContentfulLivePreview.getProps({
@@ -68,19 +68,15 @@ const TextBlock: React.FC<TextBlockProps> & {
             fieldId: 'logos',
             locale: 'en-US',
           })}
-          className='flex flex-col gap-4'
+          className='font-inria-sherif text-secondaryText flex flex-col gap-4'
         >
-          {block.description &&
-            documentToReactComponents(block.description.json, richTextOptions)}
+          {block.sectionText &&
+            documentToReactComponents(block.sectionText.json, richTextOptions)}
         </article>
-        <Divider
-          variant='primary'
-          className={cn({ 'bg-white': variant === 'light' })}
-        />
       </div>
-      {showImage && block.image?.url && (
+      {showImage && block.sectionImage?.url && (
         <Image
-          src={block.image.url}
+          src={block.sectionImage.url}
           alt='Bild för text blocket'
           width={3120}
           height={1760}

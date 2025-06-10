@@ -37,7 +37,7 @@ const QuoteTextBlock = ({
       [BLOCKS.PARAGRAPH]: (node: Node, children: ReactNode) => (
         <Typography
           variant='p'
-          className='text-secondaryBg font-inria-sherif text-center text-[64px] leading-[80px] font-light italic'
+          className='text-secondaryBg font-inria-sherif text-center text-3xl leading-6 font-light italic md:text-5xl md:leading-10 lg:text-6xl lg:leading-[80px]'
         >
           {children}
         </Typography>
@@ -66,7 +66,7 @@ export default async function QuoteSection({ classNames }: QuoteSectionProps) {
   return (
     <section
       className={cn(
-        'flex w-full flex-col items-center justify-center gap-7 bg-gradient-to-b from-[#6B62CC] via-[#9B53CC] to-[#CB43CB] lg:min-h-[718px]',
+        'flex w-full flex-col items-center justify-center gap-7 bg-gradient-to-b from-[#6B62CC] via-[#9B53CC] to-[#CB43CB] px-4 py-6 md:px-6 md:py-8 lg:min-h-[718px] lg:px-10 lg:py-10',
         classNames,
       )}
     >
@@ -86,7 +86,7 @@ export default async function QuoteSection({ classNames }: QuoteSectionProps) {
       {quoteItem?.quoteAuthor && (
         <Typography
           variant='p'
-          className='text-secondaryBg font-inria-sherif text-center text-[32px] leading-normal font-light'
+          className='text-secondaryBg font-inria-sherif text-center text-sm leading-normal font-light md:text-[24px] lg:text-[32px]'
         >
           {quoteItem.quoteAuthor}
         </Typography>

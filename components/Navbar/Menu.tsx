@@ -102,11 +102,12 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
               <Typography
                 variant='p'
                 className={cn(
-                  'font-inria-sherif text-primaryText text-2xl font-normal transition-colors duration-300 hover:text-slate-900 hover:underline hover:underline-offset-4',
+                  'group font-inria-sherif text-primaryText relative text-2xl font-normal transition-colors duration-300 hover:text-slate-900',
                   { 'text-primaryBg': variant === 'dark' },
                 )}
               >
                 {link.title}
+                <span className='absolute inset-x-0 -bottom-px h-[2px] bg-gradient-to-r from-[#2F3BEA] to-[#B1159F] opacity-0 transition group-hover:opacity-100'></span>
               </Typography>
             </Link>
           ))}
@@ -116,7 +117,7 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
       <Button
         onClick={handleToggle}
         className={cn(
-          'fixed top-10 right-6 z-50 flex h-10 w-10 -translate-y-1/2 flex-col items-center justify-center gap-1 p-0 transition-opacity duration-300 hover:bg-black xl:right-16 xl:hidden',
+          'hover:bg-primaryAccent fixed top-10 right-6 z-50 flex h-10 w-10 -translate-y-1/2 flex-col items-center justify-center gap-1 p-0 transition-opacity duration-300 xl:right-16 xl:hidden',
           { 'bg-transparent hover:bg-transparent': !withBg && !isNavBellow() },
           { 'cursor-default opacity-0': !isNavDown },
         )}

@@ -9,6 +9,9 @@ import Herosection from '@/components/HeroSection/HeroSection'
 import LogoSliderSection from '@/components/LogoSliderSection/LogoSliderSection'
 import Menu from '@/components/Navbar/Menu'
 import QuoteSection from '@/components/QuoteSection/QuoteSection'
+import CenterTextBlock from '@/components/TextSections/CenterTextSection'
+import { BlockProps } from '@/components/TextSections/TextSection.types'
+import TextBlock from '@/components/TextSections/TextSections'
 
 const GET_DATA = gql`
   query GetData($preview: Boolean) {
@@ -28,6 +31,24 @@ const GET_DATA = gql`
         }
       }
     }
+    frontPageTextSectionsCollection(limit: 5, preview: $preview) {
+      items {
+        sys {
+          id
+        }
+        sectionTitle
+        sectionText {
+          json
+        }
+        sectionImage {
+          sys {
+            id
+          }
+          url
+        }
+        order
+      }
+    }
   }
 `
 
@@ -43,6 +64,23 @@ export default async function Home() {
   })
 
   const heroData = data?.heroSectionCollection?.items[0]
+  const frontPageTextSections = (data?.frontPageTextSectionsCollection?.items ??
+    []) as BlockProps[]
+
+  // Sort by order
+  const sortedFrontPageTextSections = frontPageTextSections.sort(
+    (a, b) => a.order - b.order,
+  )
+
+  // Get the one with order === 1
+  const firstSection = sortedFrontPageTextSections.find(
+    section => section.order === 1,
+  )
+
+  // Get the rest
+  const otherSections = sortedFrontPageTextSections.filter(
+    section => section.order !== 1,
+  )
 
   return (
     <>
@@ -57,10 +95,30 @@ export default async function Home() {
           sys={heroData?.sys}
         />
         <div className='section-contain'>
+          {firstSection && (
+            <CenterTextBlock
+              className='my-8 lg:my-10'
+              block={firstSection}
+              showImage={false}
+            />
+          )}
           <CardSection className='my-4 lg:my-6' />
         </div>
         <QuoteSection classNames='my-8 lg:my-10 ' />
         <div className='section-contain'>
+          {otherSections &&
+            otherSections.map(block => (
+              <TextBlock.Section
+                key={block.order}
+                className={
+                  'mx-auto my-16 max-w-[1440px] px-6 md:my-32 md:px-16'
+                }
+                reverse={block.order % 2 === 0 ? true : false}
+              >
+                <TextBlock block={block} showImage={true} />
+              </TextBlock.Section>
+            ))}
+
           <LogoSliderSection />
         </div>
       </main>

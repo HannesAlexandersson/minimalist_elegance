@@ -1,18 +1,16 @@
 'use client'
 
-import { useContext, useState } from 'react'
-import Link from 'next/link'
-import Typography from '../Typography/Typography'
-import { cn } from '@/utils/utils'
-import pageLinks from '@/lib/pageLinks'
 import { MenuContext } from '@/context/MenuProvider'
-
-
+import pageLinks from '@/lib/pageLinks'
+import { cn } from '@/utils/utils'
+import Link from 'next/link'
+import { useContext, useState } from 'react'
+import Typography from '../Typography/Typography'
 
 const MenuList = () => {
-  const context = useContext(MenuContext);
+  const context = useContext(MenuContext)
   if (!context) {
-    throw new Error('Menu must be used within a MenuContextProvider');
+    throw new Error('Menu must be used within a MenuContextProvider')
   }
   const { showBackdrop, showMenu, toggle } = context
   const [linkIndex, setLinkIndex] = useState<number | null>(null)
@@ -29,7 +27,7 @@ const MenuList = () => {
       />
       <aside
         className={cn(
-          'fixed left-full top-0 z-50 flex h-screen w-full max-w-[500px] scroll-pt-20 flex-col overflow-y-auto bg-black px-6 pb-6 pt-20 text-white transition-all duration-300 xl:p-16',
+          'bg-secondaryAccent fixed top-0 left-full z-50 flex h-screen w-full max-w-[500px] scroll-pt-20 flex-col overflow-y-auto px-6 pt-20 pb-6 text-white transition-all duration-300 xl:p-16',
           { '-translate-x-full': showMenu },
         )}
       >
@@ -37,7 +35,7 @@ const MenuList = () => {
           <div
             key={link.path}
             className={cn('transition-colors duration-300', {
-              'text-zinc-500': index !== linkIndex && linkIndex !== null,
+              'text-primaryAccent': index !== linkIndex && linkIndex !== null,
             })}
             onMouseEnter={() => setLinkIndex(index)}
             onMouseLeave={() => setLinkIndex(null)}
@@ -46,7 +44,7 @@ const MenuList = () => {
               <Typography
                 onClick={() => toggle(false)}
                 className={'py-2 text-end text-xl font-medium uppercase'}
-                size='lg'                
+                size='lg'
               >
                 {link.title}
               </Typography>
