@@ -1,31 +1,29 @@
-import Link from 'next/link'
-import Image from 'next/image'
 import Typography from '@/components/Typography/Typography'
 import { cn } from '@/utils/utils'
+import Image from 'next/image'
+import Link from 'next/link'
+import {
+  FooterProps,
+  SectionContentProps,
+  SectionProps,
+  SectionTitleProps,
+  SocialMediaSection,
+  TextSection,
+} from './Footer.types'
 
-
-
-
-
-type SectionProps = React.HTMLAttributes<HTMLElement> & {
-  children: React.ReactNode
-}
 const Section = ({ children, ...props }: SectionProps) => {
   return (
-    <section {...props} className='flex flex-col gap-3'>
+    <section {...props} className='flex flex-col md:min-w-40 md:gap-3'>
       {children}
     </section>
   )
 }
 
-type SectionTitleProps = React.HTMLAttributes<HTMLHeadingElement> & {
-  children: React.ReactNode
-}
 const Title = ({ children, ...props }: SectionTitleProps) => {
   return (
     <Typography
       variant={'h4'}
-      className={'text-xl font-semibold text-white'}
+      className={'text-primaryText text-3xl font-semibold md:text-xl'}
       {...props}
     >
       {children}
@@ -35,70 +33,39 @@ const Title = ({ children, ...props }: SectionTitleProps) => {
 
 Section.Title = Title
 
-type SectionContentProps = React.HTMLAttributes<HTMLDivElement> & {
-  children: React.ReactNode
-}
 const Content = ({ children, className, ...props }: SectionContentProps) => {
   return (
-    <div className={cn('flex flex-col gap-2', className)} {...props}>
+    <div className={cn('flex flex-col md:gap-2', className)} {...props}>
       {children}
     </div>
   )
 }
 
 Section.Content = Content
-type FooterData = {
-  sections: {
-    sectionTitle: string
-    linkTexts: string[]
-  }[]
-  partners: {
-    partnerName: string
-    partnerLogo: { url: string }
-  }[]
-  socialMedia: {
-    socialMediaTitle: string
-    socialMediaIcon: { url: string }
-    linkToSocialmedia: string
-  }[]
-}
 
-type FooterProps = {
-  footerData: FooterData
-}
-const Footer = async({ footerData }: FooterProps) => { 
-//const { footerTextSections, footerPartnerSections, footerSocialMediaSections } = props
-type TextSection = {
-  sectionTitle: string;
-  linkTexts: string[];
-};
-type SocialMediaSection = {
-  socialMediaTitle: string;
-  socialMediaIcon: {
-    url: string;
-  };
-  linkToSocialmedia: string;
-};
-/* type PartnerLogoSection = {
-  partnerName: string;
-  partnerLogo: {
-    url: string;
-  };
-}; */
+const Footer = async ({ footerData, ...props }: FooterProps) => {
+  const footerLogo = footerData.logo[0]?.footerLogo?.url || ''
   return (
-    <footer  className='bg-primaryBg text-primaryText'>
+    <footer {...props} className='bg-primaryBg text-primaryText'>
       {/* Main footer content */}
-      <div className='px-6 py-12 md:px-24'>
-        <div className='mx-auto flex gap-20 max-w-[1200px] flex-col md:flex-row md:justify-between'>
-          
+      <div className='py-12 pl-12 md:px-8 lg:px-10'>
+        <div className='relative mx-auto flex max-w-[1200px] flex-col justify-between overflow-hidden md:flex-row md:items-start md:overflow-visible'>
           {/* columns */}
-          {footerData.sections.map((section: TextSection, index:number) => (
+          {footerData.sections.map((section: TextSection, index: number) => (
             <Section key={index}>
-              <Section.Title className='text-primaryText underline'>{section.sectionTitle}</Section.Title>
+              <Section.Title className='text-primaryText font-bebas underline sm:mt-2'>
+                {section.sectionTitle}
+              </Section.Title>
               <Section.Content>
                 {section.linkTexts.map((linkText, linkIndex) => (
-                  <Link key={linkIndex} href={`/${linkText.toLowerCase().replace(/\s+/g, '-')}`}>
-                    <Typography size='sm' className='text-secondaryText hover:text-slate-900 hover:underline transition-colors'>
+                  <Link
+                    key={linkIndex}
+                    href={`/${linkText.toLowerCase().replace(/\s+/g, '-')}`}
+                  >
+                    <Typography
+                      size='sm'
+                      className='text-secondaryText font-inria-sherif text-lg transition-colors hover:text-slate-900 hover:underline'
+                    >
                       {linkText}
                     </Typography>
                   </Link>
@@ -106,40 +73,55 @@ type SocialMediaSection = {
               </Section.Content>
             </Section>
           ))}
-      
 
           {/* Sociala medier */}
-         
-          <Section className='flex flex-col' >
-          <Section.Title className='text-primaryText underline'>Sociala medier</Section.Title>
-            { footerData.socialMedia.map((section: SocialMediaSection, index: number) => (
-            <Section.Content key={index} className='flex items-start gap-4'>
-              <a 
-                href={section.linkToSocialmedia} 
-                target='_blank' 
-                rel='noopener noreferrer'
-                className='flex items-center gap-2 text-secondaryText hover:text-slate-900 hover:underline transition-colors'
-              >
-                <Image
-                  src={section.socialMediaIcon.url}
-                  alt={section.socialMediaTitle}
-                  width={24}
-                  height={24}
-                  className='h-6 w-6'
-                />
-                <Typography size='sm'>{section.socialMediaTitle}</Typography>
-              </a>  
-            </Section.Content>
-          ))}
+
+          <Section className='flex flex-col'>
+            <Section.Title className='text-primaryText font-bebas underline sm:mt-2'>
+              Sociala medier
+            </Section.Title>
+            {footerData.socialMedia.map(
+              (section: SocialMediaSection, index: number) => (
+                <Section.Content
+                  key={index}
+                  className='flex items-start md:gap-4'
+                >
+                  <a
+                    href={section.linkToSocialmedia}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='text-secondaryText flex items-center gap-2 transition-colors hover:text-slate-900 hover:underline'
+                  >
+                    <Image
+                      src={section.socialMediaIcon.url}
+                      alt={section.socialMediaTitle}
+                      width={24}
+                      height={24}
+                      className='h-6 w-6'
+                    />
+                    <Typography
+                      size='sm'
+                      className='text-secondaryText font-inria-sherif text-lg transition-colors hover:text-slate-900 hover:underline'
+                    >
+                      {section.socialMediaTitle}
+                    </Typography>
+                  </a>
+                </Section.Content>
+              ),
+            )}
           </Section>
-
-
-       
+          <Image
+            src={footerLogo}
+            alt='Logo'
+            width={1000}
+            height={1000}
+            className='absolute right-0 z-10 translate-x-1/2 md:hidden'
+          />
         </div>
       </div>
 
       {/* Partner logos section */}
-      <div className='border-t border-gray-800 px-6 py-8 '>
+      <div className='border-t border-gray-800 px-6 py-8'>
         <div className='mx-auto max-w-[1200px]'>
           <div className='flex flex-wrap items-center justify-center gap-8 md:gap-12 lg:justify-between'>
             {footerData.partners.map((partner, index) => (
@@ -150,9 +132,9 @@ type SocialMediaSection = {
                     alt={partner.partnerName}
                     width={100}
                     height={100}
-                    loading='lazy'                    
+                    loading='lazy'
                   />
-                )}               
+                )}
               </div>
             ))}
           </div>
