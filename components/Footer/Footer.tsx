@@ -49,11 +49,11 @@ const Footer = async ({ footerData, ...props }: FooterProps) => {
     <footer {...props} className='bg-primaryBg text-primaryText'>
       {/* Main footer content */}
       <div className='py-12 pl-12 md:px-8 lg:px-10'>
-        <div className='relative mx-auto flex max-w-[1200px] flex-col justify-between overflow-hidden md:flex-row md:items-start md:overflow-visible'>
+        <div className='relative mx-auto flex max-w-[1200px] flex-col justify-between gap-4 overflow-hidden md:flex-row md:items-start md:gap-0 md:overflow-visible'>
           {/* columns */}
           {footerData.sections.map((section: TextSection, index: number) => (
             <Section key={index}>
-              <Section.Title className='text-primaryText font-bebas underline sm:mt-2'>
+              <Section.Title className='text-primaryText font-poppins underline sm:mt-2'>
                 {section.sectionTitle}
               </Section.Title>
               <Section.Content>
@@ -77,7 +77,7 @@ const Footer = async ({ footerData, ...props }: FooterProps) => {
           {/* Sociala medier */}
 
           <Section className='flex flex-col'>
-            <Section.Title className='text-primaryText font-bebas underline sm:mt-2'>
+            <Section.Title className='text-primaryText font-poppins underline sm:mt-2'>
               Sociala medier
             </Section.Title>
             {footerData.socialMedia.map(
