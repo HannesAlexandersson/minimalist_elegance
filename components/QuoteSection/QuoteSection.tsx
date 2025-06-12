@@ -1,14 +1,12 @@
+import QuoteTextBlock from '@/components/QuoteTextBlock/QuoteTextBlock'
 import apolloClient from '@/lib/apolloClient'
 import previewClient from '@/lib/previewClient'
 import { cn } from '@/utils/utils'
 import { gql } from '@apollo/client'
 import { ContentfulLivePreview } from '@contentful/live-preview'
-import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
-import { BLOCKS, Node } from '@contentful/rich-text-types'
 import { draftMode } from 'next/headers'
-import { ReactNode } from 'react'
 import Typography from '../Typography/Typography'
-import { QuoteSectionProps, QuoteTextBlockProps } from './QuoteSection.types'
+import { QuoteSectionProps } from './QuoteSection.types'
 
 const GET_QUOTE_DATA = gql`
   query GetData($preview: Boolean) {
@@ -26,31 +24,6 @@ const GET_QUOTE_DATA = gql`
     }
   }
 `
-
-const QuoteTextBlock = ({
-  block,
-  className,
-  ...props
-}: QuoteTextBlockProps) => {
-  const options = {
-    renderNode: {
-      [BLOCKS.PARAGRAPH]: (node: Node, children: ReactNode) => (
-        <Typography
-          variant='p'
-          className='text-secondaryBg font-inria-sherif text-center text-3xl leading-6 font-light italic md:text-5xl md:leading-10 lg:text-6xl lg:leading-[80px]'
-        >
-          {children}
-        </Typography>
-      ),
-    },
-  }
-
-  return (
-    <div className={cn('quote-text-block', className)} {...props}>
-      {documentToReactComponents(block, options)}
-    </div>
-  )
-}
 
 export default async function QuoteSection({ classNames }: QuoteSectionProps) {
   const { isEnabled } = await draftMode()

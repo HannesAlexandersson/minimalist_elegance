@@ -12,6 +12,8 @@ import { draftMode } from 'next/headers'
 import Script from 'next/script'
 import './globals.css'
 
+//add footer logo to contentful and fetch and send as prop to footer
+
 //impport keywords from contenful
 //placeholder for customer specific keywords
 const customerKeyWords = [
@@ -85,6 +87,7 @@ export default async function RootLayout({
     sections: data.footerTextSectionsCollection?.items || [],
     partners: data.footerPartnerSectionCollection?.items || [],
     socialMedia: data.footerSectionSocialMediaCollectionCollection?.items || [],
+    logo: data.footerSectionCollection?.items || '',
   }
 
   const navbarLogos = await client.query({
