@@ -179,3 +179,9 @@
 
   }
 }
+
+html {
+  font-family: var(--font-poppins);
+  color: var(--primaryText);
+  background-color: var(--secondaryBg);
+}
