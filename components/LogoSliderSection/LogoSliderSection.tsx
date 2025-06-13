@@ -34,7 +34,7 @@ const LogoSliderSection = async ({ preTextData }: LogoSliderSectionProps) => {
   })
 
   const logoData = data?.partnerLogoForSliderCollection?.items
-  console.log(preTextData)
+
   return (
     <section className='relative'>
       <CenterTextBlock

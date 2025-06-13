@@ -2,27 +2,7 @@
 @import "tailwindcss";
 
 
-@theme {
-  --color-primaryBg: #E8EBF4;
-  --color-secondaryBg: #FEFEFE;
-  --color-primaryBgDark: #17293f;
-  --color-secondaryBgDark: #444445;
 
-  --color-primaryText: #313E4E;
-  --color-secondaryText: #84898C;
-
-  --color-primaryAccent: #5799D5;
-  --color-secondaryAccent: #3F85C2;
-
-  --font-poppins: 'Poppins';
-  --font-bebas: 'Bebas Neue';
-  --font-inria-sherif: 'Inria Serif';
-
-  --quoteBg: linear-gradient(180deg, #6B62CC 0%, #9B53CC 50%, #CB43CB 100%);
-  --radialPink: #6B62CC;
-  --radialBlue: #9B53CC;
-  --radialPurple: #CB43CB;
-}
 
 @utility text-balance {
   text-wrap: balance;
@@ -143,32 +123,59 @@
   }
 }
 
+@theme {
+  --color-primaryBg: #E8EBF4;
+  --color-secondaryBg: #FEFEFE;
+  --color-primaryBgDark: #17293f;
+  --color-secondaryBgDark: #444445;
+  --color-radialPink: #6B62CC;
+  --color-radialBlue: #9B53CC;
+  --color-radialPurple: #CB43CB;
 
+  --quoteBg: linear-gradient(180deg, #6B62CC 0%, #9B53CC 50%, #CB43CB 100%);
+  --color-yt-frosted-glass-desktop: rgba(15, 15, 15, 0.8);
+  --color-yt-frosted-glass-mobile: rgba(15, 15, 15, 0.7);
+
+  --color-primaryText: #313E4E;
+  --color-secondaryText: #84898C;
+  --color-primaryTextDark: rgb(194, 196, 249);
+  --color-secondaryTextDark: rgb(218, 215, 215);
+
+  --color-primaryAccent: #043b6e;
+  --color-secondaryAccent: #4187C4;
+
+  --font-poppins: 'Poppins';
+  --font-bebas: 'Bebas Neue';
+  --font-inria-sherif: 'Inria Serif';
+
+}
 
 @layer base {
   :root {
-    --primaryBg: #E8EBF4;
-    --secondaryBg: #FEFEFE;
-    --primaryBgDark: #17293f;
-    --secondaryBgDark: #444445;
-    --quoteBg: linear-gradient(180deg, #6B62CC 0%, #9B53CC 50%, #CB43CB 100%);
-    --radialPink: #6B62CC;
-    --radialBlue: #9B53CC;
-    --radialPurple: #CB43CB;
+    --primaryBg: rgb(232, 235, 244);
+    --secondaryBg: rgb(254, 254, 254);
+    --primaryBgDark: rgb(23, 41, 63);
+    --secondaryBgDark: rgb(68, 68, 69);
+    --radialPink: rgb(203, 67, 203);
+    --radialBlue: rgb(107, 98, 204);
+    --radialPurple: rgb(155, 83, 204);
 
-    --primaryText: #313E4E;
-    --secondaryText: #84898C;
 
-    --primaryAccent: #043b6e;
-    --secondaryAccent: #4187C4;
+    --quoteBg: linear-gradient(180deg, var(--radialPurple) 0%, var(--radialBlue) 50%, var(--radialPurple) 100%);
+    --yt-frosted-glass-desktop: rgba(15, 15, 15, 0.8);
+    --yt-frosted-glass-mobile: rgba(15, 15, 15, 0.7);
+
+    --primaryText: rgb(49, 62, 78);
+    --secondaryText: rgb(132, 137, 140);
+    --primaryTextDark: rgb(194, 196, 249);
+    --secondaryTextDark: rgb(218, 215, 215);
+
+    --primaryAccent: rgb(4, 59, 110);
+    --secondaryAccent: rgb(65, 135, 196);
 
     --font-poppins: 'Poppins', 'Bebas Neue', sans-serif;
     --font-bebas: 'Bebas Neue', 'Poppins', sans-serif;
     --font-inria-sherif: 'Inria Serif', sans-serif;
-
-    --yt-frosted-glass-desktop: rgba(15, 15, 15, 0.8);
-    --yt-frosted-glass-mobile: rgba(15, 15, 15, 0.7);
-
 
   }
 }

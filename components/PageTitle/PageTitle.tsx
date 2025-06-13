@@ -5,11 +5,11 @@ import { cn } from '@/utils/utils'
 import { cva } from 'class-variance-authority'
 import { PageTitleProps } from './PageTitle.types'
 
-const title = cva('flex flex-col gap-4 break-words pt-20 pb-10', {
+const title = cva('flex flex-col gap-1 break-words pt-20 pb-10', {
   variants: {
     variant: {
-      light: 'text-white',
-      dark: 'text-black',
+      light: 'text-primaryTextDark',
+      dark: 'text-primaryText',
     },
   },
   defaultVariants: {
@@ -17,7 +17,12 @@ const title = cva('flex flex-col gap-4 break-words pt-20 pb-10', {
   },
 })
 
-const PageTitle = ({ children, className, variant = 'dark', ...props }: PageTitleProps) => {
+const PageTitle = ({
+  children,
+  className,
+  variant = 'dark',
+  ...props
+}: PageTitleProps) => {
   return (
     <Typography
       variant='h1'
@@ -25,7 +30,7 @@ const PageTitle = ({ children, className, variant = 'dark', ...props }: PageTitl
       {...props}
     >
       {children}
-      <Divider variant='primary' />
+      <Divider variant='gradient' />
     </Typography>
   )
 }
