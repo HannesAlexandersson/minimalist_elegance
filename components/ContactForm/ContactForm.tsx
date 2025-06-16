@@ -107,7 +107,7 @@ const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
             <span className='mb-4 font-medium text-white'>{formData.from}</span>
             <input
               type='text'
-              name='name'
+              name='from'
               value={form.from}
               onChange={handleChange}
               placeholder='Skriv ditt namn'

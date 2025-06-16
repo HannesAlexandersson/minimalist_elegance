@@ -149,21 +149,7 @@ const Footer = ({ footerData, ...props }: FooterProps) => {
           </div>
         </div>
       </div>
-      {/* <div className='bg-primaryBgDark z-0 min-h-[200px] w-full'>
-        <div className='relative flex h-full w-full flex-col items-center justify-center'>
-          <Image
-            src={footerBackgroundText}
-            alt='Footer Background Text'
-            width={400}
-            height={400}
-            className='absolute top-10 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2 object-contain'
-          />
-          <div className='relative z-10 flex min-h-[200px] w-full flex-col items-center justify-center'>
-            <BackgroundCanvas />
-            <FooterModel />
-          </div>
-        </div>
-      </div> */}
+
       <div className='bg-primaryBgDark z-0 w-full'>
         <div className='relative flex min-h-[300px] w-full flex-col items-center justify-center'>
           {/* Background Text */}
