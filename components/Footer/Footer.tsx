@@ -52,6 +52,8 @@ Section.Content = Content
 
 const Footer = ({ footerData, ...props }: FooterProps) => {
   const footerLogo = footerData.logo[0]?.footerLogo?.url || ''
+  const footerBackgroundText = footerData.backgroundText || ''
+
   return (
     <footer {...props} className='bg-primaryBg text-primaryText'>
       {/* Main footer content */}
@@ -147,10 +149,39 @@ const Footer = ({ footerData, ...props }: FooterProps) => {
           </div>
         </div>
       </div>
-      <div className='bg-primaryBgDark w-full'>
-        <div className='flex flex-col items-center justify-center'>
-          <div className='relative z-0 w-full'>
+      {/* <div className='bg-primaryBgDark z-0 min-h-[200px] w-full'>
+        <div className='relative flex h-full w-full flex-col items-center justify-center'>
+          <Image
+            src={footerBackgroundText}
+            alt='Footer Background Text'
+            width={400}
+            height={400}
+            className='absolute top-10 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2 object-contain'
+          />
+          <div className='relative z-10 flex min-h-[200px] w-full flex-col items-center justify-center'>
             <BackgroundCanvas />
+            <FooterModel />
+          </div>
+        </div>
+      </div> */}
+      <div className='bg-primaryBgDark z-0 w-full'>
+        <div className='relative flex min-h-[300px] w-full flex-col items-center justify-center'>
+          {/* Background Text */}
+          <Image
+            src={footerBackgroundText}
+            alt='Footer Background Text'
+            width={400}
+            height={400}
+            className='absolute top-5 left-1/2 z-1 -translate-x-1/2 object-contain'
+          />
+
+          {/* Background stars, filling space */}
+          <div className='absolute inset-0 z-5 h-full w-full'>
+            <BackgroundCanvas />
+          </div>
+
+          {/* 3D Model */}
+          <div className='relative z-10 h-[200px] w-full'>
             <FooterModel />
           </div>
         </div>

@@ -11,4 +11,9 @@ export interface ContactFormData {
 
 export interface FormDataProps {
   formData: ContactFormData
+  classNames?: string
+}
+
+export interface ContactFormProviderProps {
+  classNames?: string
 }

@@ -1,12 +1,13 @@
 'use client'
 
 import { styles } from '@/utils/styles'
+import { cn } from '@/utils/utils'
 import emailjs from '@emailjs/browser'
 import { motion, Variants } from 'framer-motion'
 import { ChangeEvent, FormEvent, useRef, useState } from 'react'
 import { ContactFormData, FormDataProps } from './ContactForm.types'
 
-const ContactForm = ({ formData }: FormDataProps) => {
+const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
   const [form, setForm] = useState<ContactFormData>(formData)
   const formRef = useRef<HTMLFormElement | null>(null) // Typing the formRef as HTMLFormElement
   const [loading, setLoading] = useState<boolean>(false)
@@ -81,10 +82,15 @@ const ContactForm = ({ formData }: FormDataProps) => {
   })
 
   return (
-    <div className='flex w-full flex-col-reverse gap-10 xl:mt-24 xl:flex-row'>
+    <div
+      className={cn(
+        `flex w-full flex-col-reverse gap-10 xl:mt-24 xl:flex-row ${classNames}`,
+        { props },
+      )}
+    >
       <motion.div
         variants={slideIn('left', 'tween', 0.2, 1)}
-        className='flex-[0.75] rounded-2xl bg-black p-8'
+        className='flex-[0.75] rounded-2xl bg-[#151030] p-8'
       >
         <p className={`${styles.sectionSubText} 'font-bebas'`}>
           {formData.formTitle}

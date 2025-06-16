@@ -1,10 +1,10 @@
 import apolloClient from '@/lib/apolloClient'
 import previewClient from '@/lib/previewClient'
+import { cn } from '@/utils/utils'
 import { gql } from '@apollo/client'
-
 import { draftMode } from 'next/headers'
 import ContactForm from './ContactForm'
-import { ContactFormData } from './ContactForm.types'
+import { ContactFormData, ContactFormProviderProps } from './ContactForm.types'
 
 const GET_DATA = gql`
   query GetData($preview: Boolean) {
@@ -23,7 +23,10 @@ const GET_DATA = gql`
   }
 `
 
-const ContactFormProvider = async () => {
+const ContactFormProvider = async ({
+  classNames,
+  ...props
+}: ContactFormProviderProps) => {
   const { isEnabled } = await draftMode()
   const client = isEnabled ? previewClient : apolloClient
 
@@ -37,9 +40,10 @@ const ContactFormProvider = async () => {
   const formData: ContactFormData = data.contactFormCollection.items[0]
 
   return (
-    <>
-      <ContactForm formData={formData} />
-    </>
+    <ContactForm
+      classNames={cn(`${classNames}`, { props })}
+      formData={formData}
+    />
   )
 }
 

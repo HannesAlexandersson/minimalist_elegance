@@ -32,7 +32,7 @@ const Stars = (props: StarsProps) => {
         <PointMaterial
           transparent
           color='#f272c8'
-          size={0.002}
+          size={0.009}
           sizeAttenuation
           depthWrite={false}
         />
@@ -43,7 +43,7 @@ const Stars = (props: StarsProps) => {
 
 const StarsCanvas = () => {
   return (
-    <div className='absolute inset-0 z-[-1] h-auto w-full'>
+    <div className='relative inset-0 h-full w-full'>
       <Canvas camera={{ position: [0, 0, 1] }}>
         <Suspense fallback={null}>
           <Stars />

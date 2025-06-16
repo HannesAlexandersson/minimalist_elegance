@@ -132,6 +132,7 @@
   --color-radialPink: #6B62CC;
   --color-radialBlue: #9B53CC;
   --color-radialPurple: #CB43CB;
+  --color-tertiary: '#151030';
 
   --quoteBg: linear-gradient(180deg, #6B62CC 0%, #9B53CC 50%, #CB43CB 100%);
   --color-yt-frosted-glass-desktop: rgba(15, 15, 15, 0.8);
@@ -161,6 +162,9 @@
     --radialPink: rgb(203, 67, 203);
     --radialBlue: rgb(107, 98, 204);
     --radialPurple: rgb(155, 83, 204);
+    --tertiary: rgb(21, 16, 48);
+    --black-500: rgb(22, 20, 21);
+    --black-600: rgb(15, 15, 15);
 
 
     --quoteBg: linear-gradient(180deg, var(--radialPurple) 0%, var(--radialBlue) 50%, var(--radialPurple) 100%);
