@@ -6,7 +6,7 @@ type PageLinkProps = {
 const pageLinks: PageLinkProps = [
   {
     title: 'Hem',
-    path: 'http://localhost:3000/',
+    path: '/',
   },
   {
     title: 'Tjänster',
