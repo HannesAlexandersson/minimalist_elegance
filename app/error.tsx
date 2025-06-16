@@ -20,11 +20,17 @@ export default function Error({ error, reset }: ErrorProps) {
     <>
       <Menu />
       <main className='section-contain min-h-screen'>
-        <PageTitle>FEL</PageTitle>
         <section className='mx-auto my-12 flex max-w-[500px] flex-col items-center gap-2 text-center md:mt-16'>
-          <OctagonX size={200} color='secondaryAccent' />
-          <Typography variant='h3'>Sidan kunde inte laddas</Typography>
-          <Typography className={'text-center'}>
+          <PageTitle className='text-secondaryAccent font-bebas self-center text-center'>
+            FEL
+          </PageTitle>
+          <OctagonX size={200} color='#4187C4' />
+          <Typography variant='h3' className='font-bebas text-primaryAccent'>
+            Sidan kunde inte laddas
+          </Typography>
+          <Typography
+            className={'font-inria-sherif text-secondaryAccent text-center'}
+          >
             Ett fel uppstod och sidan laddades inte ordentligt. Testa att ladda
             om sidan med knappen eller återgå till startsidan.
           </Typography>

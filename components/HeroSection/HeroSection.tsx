@@ -36,7 +36,7 @@ const Herosection = (data: HeroProps) => {
           <Typography
             key={index}
             variant='p'
-            className='text-secondaryText mb-8 text-center text-lg font-normal text-wrap lg:text-[24px] lg:tracking-[1%] xl:text-[32px] xl:tracking-[2%]'
+            className='text-secondaryText font-inria-sherif mb-8 text-center text-lg font-normal text-wrap lg:text-[24px] lg:tracking-[1%] xl:text-[32px] xl:tracking-[2%]'
           >
             {item.content[0].value}
           </Typography>

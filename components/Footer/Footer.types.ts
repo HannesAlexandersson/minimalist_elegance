@@ -27,6 +27,7 @@ export type FooterData = {
     socialMediaIcon: { url: string }
     linkToSocialmedia: string
   }[]
+  backgroundText: string
 }
 
 export type FooterProps = {

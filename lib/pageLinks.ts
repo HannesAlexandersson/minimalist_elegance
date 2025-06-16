@@ -1,12 +1,12 @@
 type PageLinkProps = {
-  title: string;
-  path: string;
-}[];
+  title: string
+  path: string
+}[]
 
 const pageLinks: PageLinkProps = [
   {
     title: 'Hem',
-    path: '/',
+    path: 'http://localhost:3000/',
   },
   {
     title: 'Tjänster',
@@ -18,8 +18,8 @@ const pageLinks: PageLinkProps = [
   },
   {
     title: 'Kontakt',
-    path: '/team',
-  }
+    path: '/contact',
+  },
 ]
 
 export default pageLinks

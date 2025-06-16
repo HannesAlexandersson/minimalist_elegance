@@ -10,10 +10,14 @@ const NotFound = () => {
     <>
       <Menu />
       <main className='section-contain min-h-screen pt-20'>
-        <PageTitle>404</PageTitle>
-        <section className='mx-auto flex max-w-[500px] flex-col items-center gap-4 py-16 md:py-32'>
-          <OctagonX size={200} color='secondaryAccent' />
-          <Typography variant='h3'>Sidan kunde inte hittas</Typography>
+        <section className='mx-auto flex max-w-[500px] flex-col items-center gap-4 py-8 md:py-12'>
+          <PageTitle className='text-secondaryAccent font-bebas self-center text-center'>
+            404
+          </PageTitle>
+          <OctagonX size={200} color='#4187C4' />
+          <Typography variant='h3' className='font-bebas text-secondaryAccent'>
+            Sidan kunde inte hittas
+          </Typography>
           <Button className={'mt-8 w-full text-center'}>
             <Link href={'/'}>Gå tillbaka hem</Link>
           </Button>

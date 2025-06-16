@@ -88,6 +88,8 @@ export default async function RootLayout({
     partners: data.footerPartnerSectionCollection?.items || [],
     socialMedia: data.footerSectionSocialMediaCollectionCollection?.items || [],
     logo: data.footerSectionCollection?.items || '',
+    backgroundText:
+      data.modelTextCollection?.items[0]?.backgroundText?.url || '',
   }
 
   const navbarLogos = await client.query({
