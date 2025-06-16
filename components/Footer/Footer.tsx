@@ -1,7 +1,10 @@
+'use client'
 import Typography from '@/components/Typography/Typography'
 import { cn } from '@/utils/utils'
+import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import Link from 'next/link'
+import BackgroundCanvas from '../BackgroundCanvas/BackgroundCanvas'
 import {
   FooterProps,
   SectionContentProps,
@@ -10,6 +13,10 @@ import {
   SocialMediaSection,
   TextSection,
 } from './Footer.types'
+
+const FooterModel = dynamic(() => import('@/components/Model/ModelCanvas'), {
+  ssr: false,
+})
 
 const Section = ({ children, ...props }: SectionProps) => {
   return (
@@ -43,7 +50,7 @@ const Content = ({ children, className, ...props }: SectionContentProps) => {
 
 Section.Content = Content
 
-const Footer = async ({ footerData, ...props }: FooterProps) => {
+const Footer = ({ footerData, ...props }: FooterProps) => {
   const footerLogo = footerData.logo[0]?.footerLogo?.url || ''
   return (
     <footer {...props} className='bg-primaryBg text-primaryText'>
@@ -137,6 +144,14 @@ const Footer = async ({ footerData, ...props }: FooterProps) => {
                 )}
               </div>
             ))}
+          </div>
+        </div>
+      </div>
+      <div className='bg-primaryBgDark w-full'>
+        <div className='flex flex-col items-center justify-center'>
+          <div className='relative z-0 w-full'>
+            <BackgroundCanvas />
+            <FooterModel />
           </div>
         </div>
       </div>

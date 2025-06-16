@@ -1,13 +1,13 @@
 import Menu from '@/components/Navbar/Menu'
 import PageTitle from '@/components/PageTitle/PageTitle'
-import TextBlock from '@/components/TextSections/TextSections'
+/* import TextBlock from '@/components/TextSections/TextSections'
 import Typography from '@/components/Typography/Typography'
 import apolloClient from '@/lib/apolloClient'
 import previewClient from '@/lib/previewClient'
 import { gql } from '@apollo/client'
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
 import { BLOCKS } from '@contentful/rich-text-types'
-import { draftMode } from 'next/headers'
+import { draftMode } from 'next/headers' */
 /* const GET_ABOUT = gql`
   query GetData($preview: Boolean) {
     
