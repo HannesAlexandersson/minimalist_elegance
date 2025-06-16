@@ -1,7 +1,7 @@
 import apolloClient from '@/lib/apolloClient'
 import previewClient from '@/lib/previewClient'
 import { gql } from '@apollo/client'
-//import { ContentfulLivePreview } from '@contentful/live-preview'
+import { ContentfulLivePreview } from '@contentful/live-preview'
 import { draftMode } from 'next/headers'
 
 import CardSection from '@/components/CardSection/CardSection'
@@ -117,6 +117,12 @@ export default async function Home() {
               className='my-8 lg:my-10'
               block={firstSection}
               showImage={false}
+              {...ContentfulLivePreview.getProps({
+                entryId:
+                  data?.frontPageTextSectionsCollection?.items[0]?.sys?.id,
+                fieldId: 'paragraph',
+                locale: 'sv-SE',
+              })}
             />
           )}
           <CardSection className='my-4 lg:my-6' />
