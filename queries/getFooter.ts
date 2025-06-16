@@ -32,5 +32,12 @@ export const GET_FOOTER = gql`
         linkToSocialmedia
       }
     }
+    modelTextCollection(limit: 1, preview: $preview) {
+      items {
+        backgroundText {
+          url
+        }
+      }
+    }
   }
 `

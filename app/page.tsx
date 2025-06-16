@@ -49,6 +49,15 @@ const GET_DATA = gql`
         order
       }
     }
+    partnerLogoSliderPreTextCollection(limit: 1, preview: $preview) {
+      items {
+        textSectionHeader
+        textSectionParagraf {
+          json
+        }
+        order
+      }
+    }
   }
 `
 
@@ -81,6 +90,14 @@ export default async function Home() {
   const otherSections = sortedFrontPageTextSections.filter(
     section => section.order !== 1,
   )
+
+  const preTextSection = data?.partnerLogoSliderPreTextCollection?.items[0]
+
+  const preTextMapping: BlockProps = {
+    sectionTitle: preTextSection?.textSectionHeader,
+    sectionText: preTextSection?.textSectionParagraf,
+    order: preTextSection?.order,
+  }
 
   return (
     <>
@@ -119,7 +136,7 @@ export default async function Home() {
               </TextBlock.Section>
             ))}
 
-          <LogoSliderSection />
+          <LogoSliderSection preTextData={preTextMapping} />
         </div>
       </main>
     </>
