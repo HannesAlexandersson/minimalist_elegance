@@ -64,9 +64,9 @@ const Contact = async () => {
         <PageTitle>Kontakt</PageTitle>
         <div className='flex flex-col py-12 md:py-20'>
           {mappedContactData &&
-            mappedContactData.map(section => (
+            mappedContactData.map((section, idx) => (
               <TextBlock.Section
-                key={section.order}
+                key={idx}
                 className='mx-auto my-16 max-w-[1440px] px-6 md:my-32 md:px-16'
                 reverse={section.order % 2 === 0 ? true : false}
               >

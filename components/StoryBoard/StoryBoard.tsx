@@ -10,6 +10,9 @@ import React from 'react'
 import { richTextOptions } from '../RichTextOptions/RichTextOptions'
 import { StoryBoardProps } from './StoryBoard.types'
 
+// StoryBoard component displays a section with a title, subtitle, and rich text content
+// It also includes an image that is displayed alongside the text content
+// divided into two columns on larger screens
 const StoryBoard: React.FC<StoryBoardProps> = ({ textsections }) => {
   return (
     <div className='grid grid-cols-1 gap-8 md:grid-cols-2 md:items-center'>
@@ -35,12 +38,15 @@ const StoryBoard: React.FC<StoryBoardProps> = ({ textsections }) => {
           {documentToReactComponents(textsections.text, richTextOptions)}
         </motion.hgroup>
       </div>
-      <div className='flex h-full w-auto justify-center'>
+      <motion.div
+        variants={fadeIn('', '', 0.1, 1)}
+        className='flex justify-center'
+      >
         <Image
           src={textsections.image?.url || ''}
           alt={textsections.image?.description || 'Story Image'}
-          width={400}
-          height={400}
+          width={3120}
+          height={1760}
           className='rounded-lg object-contain'
           {...ContentfulLivePreview.getProps({
             assetId: textsections?.image?.sys?.id ?? '',
@@ -48,7 +54,7 @@ const StoryBoard: React.FC<StoryBoardProps> = ({ textsections }) => {
             locale: 'sv-SE',
           })}
         />
-      </div>
+      </motion.div>
     </div>
   )
 }
