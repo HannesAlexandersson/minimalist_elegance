@@ -90,7 +90,7 @@ const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
     >
       <motion.div
         variants={slideIn('left', 'tween', 0.2, 1)}
-        className='flex-[0.75] rounded-2xl bg-[#151030] p-8'
+        className='bg-accent-300 flex-[0.75] rounded-2xl p-8'
       >
         <p className={`${styles.sectionSubText} 'font-bebas'`}>
           {formData.formTitle}
