@@ -1,0 +1,18 @@
+import { Document as RichTextDocument } from '@contentful/rich-text-types'
+
+export interface DataProps {
+  sys?: ContentfulSys
+  sectionTitle?: string
+  sectionText?: { json: RichTextDocument }
+  sectionImage?: ImageProps
+  order: number
+}
+
+export interface ContentfulSys {
+  id: string
+}
+
+export interface ImageProps {
+  url: string
+  sys?: ContentfulSys
+}
