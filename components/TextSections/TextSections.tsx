@@ -64,7 +64,7 @@ const TextBlock: React.FC<TextBlockProps> & {
         </Typography>
         <article
           {...ContentfulLivePreview.getProps({
-            assetId: block?.sys?.id ?? '',
+            entryId: block?.sys?.id ?? '',
             fieldId: 'logos',
             locale: 'en-US',
           })}
