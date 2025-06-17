@@ -1,14 +1,16 @@
 'use client'
 
+import { BulletProps } from '@/app/about/about.types'
+import { richTextOptions } from '@/components/RichTextOptions/RichTextOptions'
+import { textVariant } from '@/lib/motion'
+import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
+import { Document } from '@contentful/rich-text-types'
+import { motion } from 'framer-motion'
+import Image from 'next/image'
 import {
   VerticalTimeline,
   VerticalTimelineElement,
 } from 'react-vertical-timeline-component'
-
-import { BulletProps, RoadMapData } from '@/app/about/about.types'
-import { textVariant } from '@/lib/motion'
-import { motion } from 'framer-motion'
-import Image from 'next/image'
 import 'react-vertical-timeline-component/style.min.css'
 
 interface Experience {
@@ -17,7 +19,7 @@ interface Experience {
   date: string
   icon: string
   iconBg: string
-  points: string[]
+  points: Document
 }
 
 const ExperienceCard: React.FC<Experience> = ({
@@ -30,8 +32,8 @@ const ExperienceCard: React.FC<Experience> = ({
 }) => (
   <VerticalTimelineElement
     visible={true}
-    contentStyle={{ background: '#1d1836', color: '#fff' }}
-    contentArrowStyle={{ borderRight: '7px solid  #232631' }}
+    contentStyle={{ background: '#1d1836', color: '#fff' }} // Customize background color
+    contentArrowStyle={{ borderRight: '7px solid  #232631' }} // Customize arrow color
     date={date}
     iconStyle={{ background: iconBg }}
     icon={
@@ -56,27 +58,20 @@ const ExperienceCard: React.FC<Experience> = ({
       </p>
     </div>
 
-    <ul className='mt-5 ml-5 list-disc space-y-2'>
-      {points.map((point: string, index: number) => (
-        <li
-          key={`experience-point-${index}`}
-          className='text-white-100 pl-1 text-[14px] tracking-wider'
-        >
-          {point}
-        </li>
-      ))}
-    </ul>
+    <div className='mt-5 ml-5'>
+      {documentToReactComponents(points, richTextOptions)}
+    </div>
   </VerticalTimelineElement>
 )
 
-const Experience = (bullets: RoadMapData) => {
-  const experiences: Experience[] = bullets.map((bullet: BulletProps) => ({
+const Experience = ({ bullets }: { bullets: BulletProps[] }) => {
+  const experiences = bullets.map(bullet => ({
     title: bullet.title,
     company_name: bullet.subTitle,
     date: bullet.dates,
     icon: bullet.sectionIcon.url,
-    iconBg: '#232631', // customize this based on customer design
-    points: bullet.points,
+    iconBg: '#232631', // customize this based on customer preferences and spefications
+    points: bullet.points.json,
   }))
   return (
     <>
@@ -92,7 +87,7 @@ const Experience = (bullets: RoadMapData) => {
               key={index}
               title={experience.title}
               company_name={experience.company_name}
-              date={experience.date}
+              date={experience.date ?? ''}
               icon={experience.icon}
               iconBg={experience.iconBg}
               points={experience.points}

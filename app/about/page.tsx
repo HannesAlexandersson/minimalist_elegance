@@ -1,7 +1,10 @@
 import Menu from '@/components/Navbar/Menu'
 import PageTitle from '@/components/PageTitle/PageTitle'
 import Roadmap from '@/components/Roadmap/Roadmap'
-import CenterTextBlock from '@/components/TextSections/CenterTextSection'
+//import CenterTextBlock from '@/components/TextSections/CenterTextSection'
+import StoryBoard from '@/components/StoryBoard/StoryBoard'
+import { StoryBoardProps } from '@/components/StoryBoard/StoryBoard.types'
+import { BlockProps } from '@/components/TextSections/TextSection.types'
 import TextBlock from '@/components/TextSections/TextSections'
 import apolloClient from '@/lib/apolloClient'
 import previewClient from '@/lib/previewClient'
@@ -27,30 +30,55 @@ const About = async () => {
   })
 
   const centerPretext = data?.aboutCenterPreTextCollection?.items[0] || []
+  const centerPretextMapping: StoryBoardProps = {
+    textsections: {
+      sys: centerPretext?.sys,
+      sectionSubText: centerPretext?.sectionSubTitle || '',
+      sectionHeadText: centerPretext?.sectionTitle || '',
+      text: centerPretext?.sectionText?.json || '',
+      image: {
+        url: centerPretext?.sectionImage.url || {},
+        description: centerPretext?.sectionImage.description || '',
+        sys: centerPretext?.sectionImage.sys || {},
+      },
+    },
+  }
   const aboutTextSections: DataProps[] =
     data?.aboutTextSectionsCollection?.items || []
-  const aboutTextMapping = aboutTextSections?.map(block => ({
-    sectionTitle: block.sectionTitle,
-    sectionText: block.sectionText,
-    sectionImage: block.sectionImage,
-    order: block.order,
-    sys: block.sys, // keep sys for Contentful Live Preview
-  }))
+  const aboutTextMapping: BlockProps[] = aboutTextSections
+    ?.map(block => ({
+      sectionTitle: block.sectionTitle,
+      sectionText: block.sectionText,
+      sectionImage: block.sectionImage,
+      sys: block?.sys, // keep sys as ContentfulSys for Contentful Live Preview
+      order: block?.order,
+    }))
+    ?.sort((a, b) => a.order - b.order)
 
-  const roadmapTexts: BulletProps = data?.roadmapTextsCollection?.items || []
+  const roadmapTexts: BulletProps[] = data?.roadmapTextsCollection?.items || []
   return (
     <>
       <Menu withBg={true} />
       <main className='section-contain mt-20'>
         <PageTitle>Om oss</PageTitle>
         <div className='flex flex-col gap-8 py-12 md:py-20'>
-          {centerPretext && (
+          {/*  {centerPretext && (
             <CenterTextBlock
               className='my-8 lg:my-10'
               block={centerPretext}
               showImage={true}
               {...ContentfulLivePreview.getProps({
                 entryId: data?.aboutCenterPreTextCollection?.items[0]?.sys?.id,
+                fieldId: 'paragraph',
+                locale: 'sv-SE',
+              })}
+            />
+          )} */}
+          {centerPretext && (
+            <StoryBoard
+              textsections={centerPretextMapping.textsections}
+              {...ContentfulLivePreview.getProps({
+                entryId: centerPretext?.sys?.id,
                 fieldId: 'paragraph',
                 locale: 'sv-SE',
               })}

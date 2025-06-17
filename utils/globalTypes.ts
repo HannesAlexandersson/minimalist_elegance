@@ -15,4 +15,6 @@ export interface ContentfulSys {
 export interface ImageProps {
   url: string
   sys?: ContentfulSys
+  description?: string
+  title?: string
 }

@@ -1,7 +1,8 @@
+import { ContentfulSys } from '@/utils/globalTypes'
 import { Document as RichTextDocument } from '@contentful/rich-text-types'
 
 export type RoadMapData = {
-  bullets: BulletProps
+  bullets: BulletProps[]
 }
 export type BulletProps = {
   title: string
@@ -9,12 +10,15 @@ export type BulletProps = {
   points: { json: RichTextDocument }
   sectionIcon: {
     sys: {
-      id: string
+      id: ContentfulSys
     }
     url: string
   }
   dates?: string
   order: number
+  sys: {
+    id: ContentfulSys
+  }
 }
 
 export interface ExperienceProp {

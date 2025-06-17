@@ -1,19 +1,9 @@
+import { ContentfulSys, ImageProps } from '@/utils/globalTypes'
 import { Document as RichTextDocument } from '@contentful/rich-text-types'
 
 export interface TextBlockSkeletonProps
   extends React.HTMLAttributes<HTMLDivElement> {
   dark?: boolean
-}
-
-export interface ContentfulSys {
-  id: string
-}
-
-export interface ImageProps {
-  url: string
-  sys?: ContentfulSys
-  description?: string
-  title?: string
 }
 
 export interface BlockProps {

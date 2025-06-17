@@ -8,6 +8,7 @@ export const GET_ABOUT = gql`
           id
         }
         sectionTitle
+        sectionSubTitle
         sectionText {
           json
         }
@@ -16,6 +17,7 @@ export const GET_ABOUT = gql`
             id
           }
           url
+          description
         }
       }
     }
