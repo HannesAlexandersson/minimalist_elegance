@@ -3,6 +3,7 @@
 import { BulletProps } from '@/app/about/about.types'
 import { richTextOptions } from '@/components/RichTextOptions/RichTextOptions'
 import { textVariant } from '@/lib/motion'
+import { styles } from '@/utils/styles'
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
 import { Document } from '@contentful/rich-text-types'
 import { motion } from 'framer-motion'
@@ -32,8 +33,11 @@ const ExperienceCard: React.FC<Experience> = ({
 }) => (
   <VerticalTimelineElement
     visible={true}
-    contentStyle={{ background: '#1d1836', color: '#fff' }} // Customize background color
-    contentArrowStyle={{ borderRight: '7px solid  #232631' }} // Customize arrow color
+    contentStyle={{
+      background: `${styles.timelineClr}`,
+      color: `${styles.timelineBg}`,
+    }} // Customize background color in the styles utility file
+    contentArrowStyle={{ borderRight: `7px solid ${styles.timelineArrow}` }} // Customize arrow color in the styles utility file
     date={date}
     iconStyle={{ background: iconBg }}
     icon={
@@ -49,10 +53,10 @@ const ExperienceCard: React.FC<Experience> = ({
     }
   >
     <div>
-      <h3 className='text-[24px] font-bold text-white'>{title}</h3>
+      <h3 className='text-primaryTextDark text-[24px] font-bold'>{title}</h3>
       <p
         style={{ margin: 0 }}
-        className='text-secondary text-[16px] font-semibold'
+        className='text-secondaryTextDark text-[16px] font-semibold'
       >
         {company_name}
       </p>
@@ -70,32 +74,54 @@ const Experience = ({ bullets }: { bullets: BulletProps[] }) => {
     company_name: bullet.subTitle,
     date: bullet.dates,
     icon: bullet.sectionIcon.url,
-    iconBg: '#232631', // customize this based on customer preferences and spefications
+    iconBg: `${styles.iconBg}`, // customize this based on customer preferences and spefications
     points: bullet.points.json,
   }))
   return (
-    <>
-      <motion.div variants={textVariant(0.5)}>
-        <p className='sectionSubText'>Roadmap över</p>
-        <h2 className='sectionHeadText'>Vår historia</h2>
-      </motion.div>
-
-      <div className='mt-20 flex flex-col'>
-        <VerticalTimeline>
-          {experiences.map((experience, index) => (
-            <ExperienceCard
-              key={index}
-              title={experience.title}
-              company_name={experience.company_name}
-              date={experience.date ?? ''}
-              icon={experience.icon}
-              iconBg={experience.iconBg}
-              points={experience.points}
-            />
-          ))}
-        </VerticalTimeline>
+    <div className='relative'>
+      <div className='absolute top-0 z-10 w-full overflow-hidden'>
+        <Image
+          src='/images/wave.png'
+          alt='Background Image'
+          width={1400}
+          height={100}
+          className='z-99 w-full translate-y-[-5%] rotate-180 object-cover'
+          priority
+        />
       </div>
-    </>
+      <div className='bg-accent-200 w-full px-8 py-64 md:px-16'>
+        <motion.div variants={textVariant(0.5)}>
+          <p className={`${styles.sectionSubText}`}>Roadmap över</p>
+          <h2 className={`${styles.sectionHeadText}`}>Vår historia</h2>
+        </motion.div>
+
+        <div className='mt-20 flex flex-col'>
+          <VerticalTimeline>
+            {experiences.map((experience, index) => (
+              <ExperienceCard
+                key={index}
+                title={experience.title}
+                company_name={experience.company_name}
+                date={experience.date ?? ''}
+                icon={experience.icon}
+                iconBg={experience.iconBg}
+                points={experience.points}
+              />
+            ))}
+          </VerticalTimeline>
+        </div>
+      </div>
+      <div className='absolute bottom-0 z-10 w-full overflow-hidden'>
+        <Image
+          src='/images/wave.png'
+          alt='Background Image'
+          width={1400}
+          height={100}
+          className='z-99 w-full translate-y-[5%] object-cover'
+          priority
+        />
+      </div>
+    </div>
   )
 }
 

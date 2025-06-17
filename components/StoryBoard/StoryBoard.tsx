@@ -25,7 +25,7 @@ const StoryBoard: React.FC<StoryBoardProps> = ({ textsections }) => {
 
         <motion.hgroup
           variants={fadeIn('', '', 0.1, 1)}
-          className='text-secondary mt-4 max-w-3xl text-[17px] leading-[30px]'
+          className='text-secondaryText font-inria-sherif mt-4 max-w-3xl text-[17px] leading-[30px]'
           {...ContentfulLivePreview.getProps({
             entryId: textsections?.sys?.id ?? '',
             fieldId: 'paragraph',
@@ -35,12 +35,12 @@ const StoryBoard: React.FC<StoryBoardProps> = ({ textsections }) => {
           {documentToReactComponents(textsections.text, richTextOptions)}
         </motion.hgroup>
       </div>
-      <div className='frostedCard flex h-full w-auto justify-center rounded-lg'>
+      <div className='flex h-full w-auto justify-center'>
         <Image
           src={textsections.image?.url || ''}
           alt={textsections.image?.description || 'Story Image'}
           width={400}
-          height={200}
+          height={400}
           className='rounded-lg object-contain'
           {...ContentfulLivePreview.getProps({
             assetId: textsections?.image?.sys?.id ?? '',

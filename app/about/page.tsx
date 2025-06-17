@@ -1,7 +1,5 @@
 import Menu from '@/components/Navbar/Menu'
-import PageTitle from '@/components/PageTitle/PageTitle'
 import Roadmap from '@/components/Roadmap/Roadmap'
-//import CenterTextBlock from '@/components/TextSections/CenterTextSection'
 import StoryBoard from '@/components/StoryBoard/StoryBoard'
 import { StoryBoardProps } from '@/components/StoryBoard/StoryBoard.types'
 import { BlockProps } from '@/components/TextSections/TextSection.types'
@@ -60,20 +58,7 @@ const About = async () => {
     <>
       <Menu withBg={true} />
       <main className='section-contain mt-20'>
-        <PageTitle>Om oss</PageTitle>
         <div className='flex flex-col gap-8 py-12 md:py-20'>
-          {/*  {centerPretext && (
-            <CenterTextBlock
-              className='my-8 lg:my-10'
-              block={centerPretext}
-              showImage={true}
-              {...ContentfulLivePreview.getProps({
-                entryId: data?.aboutCenterPreTextCollection?.items[0]?.sys?.id,
-                fieldId: 'paragraph',
-                locale: 'sv-SE',
-              })}
-            />
-          )} */}
           {centerPretext && (
             <StoryBoard
               textsections={centerPretextMapping.textsections}
@@ -88,17 +73,15 @@ const About = async () => {
             aboutTextMapping.map(block => (
               <TextBlock.Section
                 key={block.order}
-                className={
-                  'mx-auto my-16 max-w-[1440px] px-6 md:my-32 md:px-16'
-                }
+                className={'my-16 md:my-32'}
                 reverse={block.order % 2 === 0 ? true : false}
               >
                 <TextBlock block={block} showImage={true} />
               </TextBlock.Section>
             ))}
-          {roadmapTexts && <Roadmap bullets={roadmapTexts} />}
         </div>
       </main>
+      {roadmapTexts && <Roadmap bullets={roadmapTexts} />}
     </>
   )
 }
