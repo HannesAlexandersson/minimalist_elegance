@@ -17,3 +17,9 @@ export interface FormDataProps {
 export interface ContactFormProviderProps {
   classNames?: string
 }
+
+export interface ContactFormValues {
+  from: string
+  email: string
+  message: string
+}

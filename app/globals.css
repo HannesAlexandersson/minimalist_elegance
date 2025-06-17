@@ -183,6 +183,7 @@
   --color-accent-400: hsl(256, 43%, 40%);
   --color-accent-300: hsl(249, 50%, 13%);
   --color-accent-200: hsl(205, 67%, 10%);
+  --color-accent-100: #352975;
 
   --color-surface-1: var(--primary-900);
   --color-surface-2: var(--primary-800);
@@ -239,8 +240,9 @@
     --natural-100: hsl(0, 0%, 100%);
 
     --accent-400: hsl(256, 43%, 40%);
-    --accent-300: hsla(249, 55%, 37%, 0.932);
+    --accent-300: hsl(249, 55%, 37%);
     --accent-200: hsl(205, 67%, 10%);
+    --accent-100: #352975;
 
     --surface-1: var(--primary-900);
     --surface-2: var(--primary-800);

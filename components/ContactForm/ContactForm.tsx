@@ -3,12 +3,19 @@
 import { styles } from '@/utils/styles'
 import { cn } from '@/utils/utils'
 import emailjs from '@emailjs/browser'
-import { motion, Variants } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ChangeEvent, FormEvent, useRef, useState } from 'react'
-import { ContactFormData, FormDataProps } from './ContactForm.types'
+import Button from '../Button/Button'
+import Typography from '../Typography/Typography'
+import { ContactFormValues, FormDataProps } from './ContactForm.types'
+import { slideIn } from './ContactForm.utils'
 
 const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
-  const [form, setForm] = useState<ContactFormData>(formData)
+  const [form, setForm] = useState<ContactFormValues>({
+    from: '',
+    email: '',
+    message: '',
+  })
   const formRef = useRef<HTMLFormElement | null>(null) // Typing the formRef as HTMLFormElement
   const [loading, setLoading] = useState<boolean>(false)
 
@@ -30,10 +37,10 @@ const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
         'service_iyvsum5',
         'template_g6rvddl',
         {
-          from_name: form.receiverName,
-          to_name: form.receiverName,
+          from_name: form.from,
+          to_name: formData.receiverName,
           from_email: form.email,
-          to_email: form.receiverEmail,
+          to_email: formData.receiverEmail,
           message: form.message,
         },
         'rw10AKJ01-JXkX7AO',
@@ -41,9 +48,9 @@ const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
       .then(
         () => {
           setLoading(false)
-          alert(`${form.feedback}`)
+          alert(`${formData.feedback}`)
 
-          setForm(formData) // Reset form to initial state
+          setForm(form) // Reset form to initial state
         },
         error => {
           console.log(error.text)
@@ -52,34 +59,6 @@ const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
         },
       )
   }
-
-  const slideIn = (
-    direction: string,
-    type: string,
-    delay: number,
-    duration: number,
-  ): Variants => ({
-    hidden: {
-      x: direction === 'left' ? '-100%' : '100%',
-      opacity: 0,
-      transition: {
-        type: type,
-        delay: delay,
-        duration: duration,
-        ease: 'easeOut',
-      },
-    },
-    show: {
-      x: 0,
-      opacity: 1,
-      transition: {
-        type: type,
-        delay: delay,
-        duration: duration,
-        ease: 'easeOut',
-      },
-    },
-  })
 
   return (
     <div
@@ -90,14 +69,20 @@ const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
     >
       <motion.div
         variants={slideIn('left', 'tween', 0.2, 1)}
-        className='bg-accent-300 flex-[0.75] rounded-2xl p-8'
+        className='bg-secondaryAccent flex-[0.95] rounded-2xl p-8'
       >
-        <p className={`${styles.sectionSubText} 'font-bebas'`}>
+        <Typography
+          variant='p'
+          className={`${styles.sectionSubText} font-bebas text-white`}
+        >
           {formData.formTitle}
-        </p>
-        <h3 className={`${styles.sectionHeadText} 'font-bebas'`}>
+        </Typography>
+        <Typography
+          variant='h3'
+          className={`${styles.sectionHeadText} font-poppins text-primaryAccent`}
+        >
           {formData.subTitle}
-        </h3>
+        </Typography>
         <form
           ref={formRef}
           onSubmit={handleSubmit}
@@ -111,7 +96,7 @@ const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
               value={form.from}
               onChange={handleChange}
               placeholder='Skriv ditt namn'
-              className='bg-primaryText placeholder:text-secondary rounded-lg border-none px-6 py-4 font-medium text-white outline-none'
+              className='bg-primaryBg placeholder:text-secondaryText text-primaryText rounded-lg border-none px-6 py-4 font-medium outline-none'
             />
           </label>
           <label className='flex flex-col'>
@@ -124,7 +109,7 @@ const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
               value={form.email}
               onChange={handleChange}
               placeholder='Skriv din email'
-              className='bg-primaryText placeholder:text-secondary rounded-lg border-none px-6 py-4 font-medium text-white outline-none'
+              className='bg-primaryBg placeholder:text-secondaryText text-primaryText rounded-lg border-none px-6 py-4 font-medium outline-none'
             />
           </label>
           <label className='flex flex-col'>
@@ -137,15 +122,17 @@ const ContactForm = ({ formData, classNames, ...props }: FormDataProps) => {
               value={form.message}
               onChange={handleChange}
               placeholder='Vad vill du säga?'
-              className='bg-primaryText placeholder:text-secondary rounded-lg border-none px-6 py-4 font-medium text-white outline-none'
+              className='bg-primaryBg placeholder:text-secondaryText text-primaryText rounded-lg border-none px-6 py-4 font-medium outline-none'
             />
           </label>
-          <button
+          <Button
+            variant='primary'
+            size='md'
             type='submit'
-            className='bg-primaryText shadow-primary w-fit rounded-xl px-8 py-3 font-bold text-white shadow-md outline-none hover:bg-[#352975] hover:shadow-lg'
+            className='shadow-primary bg-primaryAccent hover:text-primaryAccent w-fit rounded-xl px-8 py-3 font-bold text-white shadow-md outline-none hover:bg-white hover:shadow-lg'
           >
-            {loading ? 'Sending...' : 'Send Message'}
-          </button>
+            {loading ? 'Skickar...' : 'Skicka Meddelande'}
+          </Button>
         </form>
       </motion.div>
     </div>

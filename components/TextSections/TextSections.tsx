@@ -70,13 +70,8 @@ const TextBlock: React.FC<TextBlockProps> & {
           })}
           className='font-inria-sherif text-secondaryText flex flex-col gap-4'
         >
-          <span key={block.sectionTitle}>
-            {block.sectionText &&
-              documentToReactComponents(
-                block.sectionText.json,
-                richTextOptions,
-              )}
-          </span>
+          {block.sectionText &&
+            documentToReactComponents(block.sectionText.json, richTextOptions)}
         </article>
       </div>
       {showImage && block.sectionImage?.url && (
