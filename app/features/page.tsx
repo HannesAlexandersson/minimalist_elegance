@@ -1,3 +1,4 @@
+import CardSlider from '@/components/CardSlider/CardSlider'
 import Menu from '@/components/Navbar/Menu'
 import PageTitle from '@/components/PageTitle/PageTitle'
 import CenterTextBlock from '@/components/TextSections/CenterTextSection'
@@ -87,7 +88,7 @@ const Features = async () => {
             })}
           />
         )}
-
+        {cardData && <CardSlider cardData={CardData} />}
         <div className='absolute bottom-0 z-10 w-full overflow-hidden'>
           <Image
             src='/images/wave.png'

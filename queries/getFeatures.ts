@@ -31,5 +31,18 @@ export const GET_FEATURES = gql`
         }
       }
     }
+    featureCardsCollection(limit: 5, preview: $preview) {
+      items {
+        sys {
+          id
+        }
+        cardTitle
+        cardText {
+          json
+        }
+        nameOfIcon
+        order
+      }
+    }
   }
 `

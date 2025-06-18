@@ -1,6 +1,5 @@
 'use client'
 
-/* import Icon from '@mui/material/Icon' */
 import { motion, Variants } from 'framer-motion'
 import Tilt from 'react-parallax-tilt'
 import Icon from '../FontIcon/Icon'

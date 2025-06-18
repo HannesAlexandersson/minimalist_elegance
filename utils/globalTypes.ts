@@ -18,3 +18,22 @@ export interface ImageProps {
   description?: string
   title?: string
 }
+export interface CardData {
+  sys: { id: string }
+  cardTitle: string
+  cardText: string
+  nameOfIcon: string
+  order: number
+}
+export interface CardSliderData {
+  sys: { id: string }
+  cardTitle: string
+  cardText: { json: RichTextDocument }
+  nameOfIcon: string
+  order: number
+}
+
+export type QuoteTextBlockProps = {
+  block: RichTextDocument
+  className?: string
+} & React.HTMLAttributes<HTMLDivElement>
