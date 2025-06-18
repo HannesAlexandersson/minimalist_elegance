@@ -10,7 +10,7 @@ const pageLinks: PageLinkProps = [
   },
   {
     title: 'Tjänster',
-    path: '/services',
+    path: '/features',
   },
   {
     title: 'Om oss',

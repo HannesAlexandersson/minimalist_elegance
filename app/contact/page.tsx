@@ -5,7 +5,7 @@ import TextBlock from '@/components/TextSections/TextSections'
 import apolloClient from '@/lib/apolloClient'
 import { customerData } from '@/lib/customerData'
 import previewClient from '@/lib/previewClient'
-import { gql } from '@apollo/client'
+import { GET_CONTACT_DATA } from '@/queries'
 import { draftMode } from 'next/headers'
 import { ContactDataProps } from './contact.types'
 
@@ -13,29 +13,6 @@ export const metadata = {
   title: 'Contact',
   description: `${customerData.contactMessage}`,
 }
-const GET_CONTACT_DATA = gql`
-  query getContactData($preview: Boolean) {
-    contactPageTextsectionsCollection(limit: 1, preview: $preview) {
-      items {
-        sys {
-          id
-        }
-        sectionTitle
-        textSectionParagraf {
-          json
-        }
-        sectionBild {
-          url
-          sys {
-            id
-          }
-          description
-        }
-        order
-      }
-    }
-  }
-`
 
 const Contact = async () => {
   const { isEnabled } = await draftMode()

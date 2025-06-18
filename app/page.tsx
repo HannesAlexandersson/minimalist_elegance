@@ -1,9 +1,3 @@
-import apolloClient from '@/lib/apolloClient'
-import previewClient from '@/lib/previewClient'
-import { gql } from '@apollo/client'
-import { ContentfulLivePreview } from '@contentful/live-preview'
-import { draftMode } from 'next/headers'
-
 import CardSection from '@/components/CardSection/CardSection'
 import Herosection from '@/components/HeroSection/HeroSection'
 import LogoSliderSection from '@/components/LogoSliderSection/LogoSliderSection'
@@ -12,65 +6,27 @@ import QuoteSection from '@/components/QuoteSection/QuoteSection'
 import CenterTextBlock from '@/components/TextSections/CenterTextSection'
 import { BlockProps } from '@/components/TextSections/TextSection.types'
 import TextBlock from '@/components/TextSections/TextSections'
-
-const GET_DATA = gql`
-  query GetData($preview: Boolean) {
-    heroSectionCollection(limit: 1, preview: $preview) {
-      items {
-        heroTitle
-        heroText {
-          json
-        }
-        heroImage {
-          url
-        }
-        heroCtaPrimary
-        heroCtaSecondary
-        sys {
-          __typename
-        }
-      }
-    }
-    frontPageTextSectionsCollection(limit: 5, preview: $preview) {
-      items {
-        sys {
-          id
-        }
-        sectionTitle
-        sectionText {
-          json
-        }
-        sectionImage {
-          sys {
-            id
-          }
-          url
-        }
-        order
-      }
-    }
-    partnerLogoSliderPreTextCollection(limit: 1, preview: $preview) {
-      items {
-        textSectionHeader
-        textSectionParagraf {
-          json
-        }
-        order
-      }
-    }
-  }
-`
+import apolloClient from '@/lib/apolloClient'
+import previewClient from '@/lib/previewClient'
+import { GET_LANDING_DATA } from '@/queries'
+import { CardData } from '@/utils/globalTypes'
+import { ContentfulLivePreview } from '@contentful/live-preview'
+import { draftMode } from 'next/headers'
 
 export default async function Home() {
   const { isEnabled } = await draftMode()
   const client = isEnabled ? previewClient : apolloClient
 
   const { data } = await client.query({
-    query: GET_DATA,
+    query: GET_LANDING_DATA,
     variables: {
       preview: isEnabled,
     },
   })
+
+  const quoteItem = data?.landingPageQuoteCollection?.items[0]
+
+  const cardsData: CardData[] = data?.serviceCardsCollection?.items
 
   const heroData = data?.heroSectionCollection?.items[0]
   const frontPageTextSections = (data?.frontPageTextSectionsCollection?.items ??
@@ -125,9 +81,9 @@ export default async function Home() {
               })}
             />
           )}
-          <CardSection className='my-4 lg:my-6' />
+          <CardSection className='my-4 lg:my-6' cardsData={cardsData} />
         </div>
-        <QuoteSection classNames='my-8 lg:my-10 ' />
+        <QuoteSection classNames='my-8 lg:my-10' quoteItem={quoteItem} />
         <div className='section-contain'>
           {otherSections &&
             otherSections.map(block => (

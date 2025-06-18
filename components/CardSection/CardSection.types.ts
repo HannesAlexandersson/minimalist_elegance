@@ -1,11 +1,6 @@
-export interface CardData {
-  sys: { id: string }
-  cardTitle: string
-  cardText: string
-  nameOfIcon: string
-  order: number
-}
+import { CardData } from '@/utils/globalTypes'
 
 export type CardSectionProps = {
+  cardsData: CardData[]
   className?: string
 }

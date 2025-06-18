@@ -167,7 +167,13 @@
 }
 
 @theme {
-
+  --color-bronze-1: #cd7f32;
+  --color-bronze-2: #3b2a0c;
+  --color-silver-1: #c0c0c0;
+  --color-silver-2: #a8a8a8;
+  --color-gold-1: #ffd700;
+  --color-gold-2: #b8860b;
+  --color-diamond-1: #b9f2ff;
   --color-primary-900: hsl(256, 43%, 7%);
   --color-primary-800: hsl(240, 24%, 13%);
   --color-primary-700: hsl(243, 26%, 15%);
@@ -226,6 +232,13 @@
 
 @layer base {
   :root {
+    --bronze-1: #cd7f32;
+    --bronze-2: #3b2a0c;
+    --silver-1: #c0c0c0;
+    --silver-2: #a8a8a8;
+    --gold-1: #ffd700;
+    --gold-2: #b8860b;
+    --diamond-1: #b9f2ff;
     --primary-900: hsl(256, 43%, 7%);
     --primary-800: hsl(240, 24%, 13%);
     --primary-700: hsl(243, 26%, 15%);
