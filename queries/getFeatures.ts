@@ -4,6 +4,7 @@ export const GET_FEATURES = gql`
   query getFeaturesData($preview: Boolean) {
     featureTextSectionsCollection(limit: 10, preview: $preview) {
       items {
+        order
         sys {
           id
         }

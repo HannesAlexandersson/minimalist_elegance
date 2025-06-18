@@ -1,5 +1,5 @@
 import { cn } from '@/utils/utils'
-import ServiceCard from '../ServiceCard/ServiceCard'
+import ServiceCard from '../Card/ServiceCard/ServiceCard'
 import { CardSectionProps } from './CardSection.types'
 
 const CardSection = async ({ cardsData, ...className }: CardSectionProps) => {

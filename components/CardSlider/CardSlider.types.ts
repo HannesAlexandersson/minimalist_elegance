@@ -1,6 +1,6 @@
-import { CardData } from '@/utils/globalTypes'
+import { CardSliderData } from '@/utils/globalTypes'
 
 export interface CardSliderProps {
-  cardData: CardData[]
+  cardData: CardSliderData[]
   className?: string
 }

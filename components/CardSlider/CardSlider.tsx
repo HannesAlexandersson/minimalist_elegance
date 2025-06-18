@@ -1,15 +1,11 @@
 'use client'
 
+import { cn } from '@/utils/utils'
 import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef } from 'react'
-import ServiceCard from '../ServiceCard/ServiceCard'
-import { ServiceCardProps } from '../ServiceCard/ServiceCard.types'
+import FeatureCard from '../Card/FeatureCard/FeatureCard'
 import { CardSliderProps } from './CardSlider.types'
-
-interface CardSliderProps {
-  cards: ServiceCardProps[]
-}
 
 const CardSlider = ({ cardData, ...classNames }: CardSliderProps) => {
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -25,7 +21,7 @@ const CardSlider = ({ cardData, ...classNames }: CardSliderProps) => {
   }
 
   return (
-    <div className='relative w-full'>
+    <div className={cn(`relative w-full`, classNames)}>
       {/* Arrow Buttons */}
       <button
         onClick={() => scroll('left')}
@@ -46,9 +42,16 @@ const CardSlider = ({ cardData, ...classNames }: CardSliderProps) => {
         className='no-scrollbar flex w-full gap-4 overflow-x-auto px-10 py-6'
         whileTap={{ cursor: 'grabbing' }}
       >
-        {cards.map((card, i) => (
-          <motion.div key={i} className='shrink-0'>
-            <ServiceCard {...card} />
+        {cardData.map(card => (
+          <motion.div key={card.sys.id} className='shrink-0'>
+            <FeatureCard
+              cardTitle={card.cardTitle}
+              cardText={card.cardText}
+              nameOfIcon={card.nameOfIcon}
+              order={card.order}
+              sys={card.sys}
+              className='xs:w-[250px] min-h-[300px] w-full max-w-[442px]'
+            />
           </motion.div>
         ))}
       </motion.div>

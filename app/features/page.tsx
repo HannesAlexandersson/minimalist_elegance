@@ -7,7 +7,7 @@ import TextBlock from '@/components/TextSections/TextSections'
 import apolloClient from '@/lib/apolloClient'
 import previewClient from '@/lib/previewClient'
 import { GET_FEATURES } from '@/queries'
-import { DataProps } from '@/utils/globalTypes'
+import { CardSliderData, DataProps } from '@/utils/globalTypes'
 import { ContentfulLivePreview } from '@contentful/live-preview'
 import { draftMode } from 'next/headers'
 import Image from 'next/image'
@@ -47,17 +47,29 @@ const Features = async () => {
     order: 0, // default order for center text
   }
 
+  const queryCardData: CardSliderData[] =
+    data?.featureCardsCollection?.items || []
+  const cardData = queryCardData
+    .map(card => ({
+      cardTitle: card.cardTitle,
+      cardText: card.cardText,
+      nameOfIcon: card.nameOfIcon,
+      order: card.order,
+      sys: card.sys, // keep sys for Contentful Live Preview
+    }))
+    .sort((a, b) => a.order - b.order)
+
   return (
     <>
       <Menu withBg={false} />
-      <main className='section-contain mt-20'>
+      <main className='mx-auto mt-20 max-w-[1440px] px-6'>
         <PageTitle>Våra tjänster</PageTitle>
-        <div className='flex flex-col py-12 md:py-20'>
+        <div className='flex flex-col py-6 md:py-12'>
           {mappedFeaturesData &&
             mappedFeaturesData.map(block => (
               <TextBlock.Section
                 key={block.sys?.id ?? block.order}
-                className={'my-16 md:my-32'}
+                className={'my-12'}
                 reverse={block.order % 2 === 0 ? true : false}
               >
                 <TextBlock block={block} showImage={true} />
@@ -65,14 +77,14 @@ const Features = async () => {
             ))}
         </div>
       </main>
-      <div className='bg-primaryBg relative my-10 flex flex-col py-18 md:my-20 md:py-28'>
+      <div className='bg-primaryBg relative mb-10 flex flex-col py-12 md:mb-20 md:py-18 lg:py-24'>
         <div className='absolute top-0 z-10 w-full overflow-hidden'>
           <Image
             src='/images/wave.png'
             alt='Background Image'
             width={1400}
             height={100}
-            className='z-99 w-full rotate-180'
+            className='z-99 w-full translate-y-[-10px] rotate-180 shadow-lg'
             priority
           />
         </div>
@@ -88,7 +100,7 @@ const Features = async () => {
             })}
           />
         )}
-        {cardData && <CardSlider cardData={CardData} />}
+        {cardData && <CardSlider cardData={cardData} />}
         <div className='absolute bottom-0 z-10 w-full overflow-hidden'>
           <Image
             src='/images/wave.png'
