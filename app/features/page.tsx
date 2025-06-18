@@ -9,6 +9,7 @@ import { GET_FEATURES } from '@/queries'
 import { DataProps } from '@/utils/globalTypes'
 import { ContentfulLivePreview } from '@contentful/live-preview'
 import { draftMode } from 'next/headers'
+import Image from 'next/image'
 
 export const metadata = {
   title: 'Features',
@@ -54,7 +55,7 @@ const Features = async () => {
           {mappedFeaturesData &&
             mappedFeaturesData.map(block => (
               <TextBlock.Section
-                key={block.order}
+                key={block.sys?.id ?? block.order}
                 className={'my-16 md:my-32'}
                 reverse={block.order % 2 === 0 ? true : false}
               >
@@ -62,22 +63,42 @@ const Features = async () => {
               </TextBlock.Section>
             ))}
         </div>
-        <div className='bg-primaryBg flex flex-col py-12 md:py-20'>
-          {centreTextMapped && (
-            <CenterTextBlock
-              className='my-8 lg:my-10'
-              block={centreTextMapped}
-              showImage={false}
-              {...ContentfulLivePreview.getProps({
-                entryId:
-                  data?.frontPageTextSectionsCollection?.items[0]?.sys?.id,
-                fieldId: 'paragraph',
-                locale: 'sv-SE',
-              })}
-            />
-          )}
-        </div>
       </main>
+      <div className='bg-primaryBg relative my-10 flex flex-col py-18 md:my-20 md:py-28'>
+        <div className='absolute top-0 z-10 w-full overflow-hidden'>
+          <Image
+            src='/images/wave.png'
+            alt='Background Image'
+            width={1400}
+            height={100}
+            className='z-99 w-full rotate-180'
+            priority
+          />
+        </div>
+        {centreTextMapped && (
+          <CenterTextBlock
+            className='my-8 px-10 md:px-20 lg:my-10'
+            block={centreTextMapped}
+            showImage={false}
+            {...ContentfulLivePreview.getProps({
+              entryId: data?.frontPageTextSectionsCollection?.items[0]?.sys?.id,
+              fieldId: 'paragraph',
+              locale: 'sv-SE',
+            })}
+          />
+        )}
+
+        <div className='absolute bottom-0 z-10 w-full overflow-hidden'>
+          <Image
+            src='/images/wave.png'
+            alt='Background Image'
+            width={1400}
+            height={100}
+            className='z-99 w-full'
+            priority
+          />
+        </div>
+      </div>
     </>
   )
 }
