@@ -1,8 +1,8 @@
+import { QuoteTextBlockProps } from '@/utils/globalTypes'
 import { cn } from '@/utils/utils'
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
 import { BLOCKS, Node } from '@contentful/rich-text-types'
 import React, { ReactNode } from 'react'
-import { QuoteTextBlockProps } from '../QuoteSection/QuoteSection.types'
 import Typography from '../Typography/Typography'
 
 const QuoteTextBlock = ({

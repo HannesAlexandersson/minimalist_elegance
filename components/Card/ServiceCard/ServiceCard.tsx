@@ -1,37 +1,11 @@
 'use client'
 
-/* import Icon from '@mui/material/Icon' */
-import { motion, Variants } from 'framer-motion'
+import { motion } from 'framer-motion'
 import Tilt from 'react-parallax-tilt'
-import Icon from '../FontIcon/Icon'
-import Typography from '../Typography/Typography'
-import { ServiceCardProps } from './ServiceCard.types'
-
-const fadeIn = (
-  direction: 'left' | 'right' | 'up' | 'down' | '',
-  type: string,
-  delay: number,
-  duration: number,
-): Variants => {
-  return {
-    hidden: {
-      x: direction === 'left' ? 100 : direction === 'right' ? -100 : 0,
-      y: direction === 'up' ? 100 : direction === 'down' ? -100 : 0,
-      opacity: 0,
-    },
-    show: {
-      x: 0,
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: type,
-        delay: delay,
-        duration: duration,
-        ease: 'easeOut',
-      },
-    },
-  }
-}
+import Icon from '../../FontIcon/Icon'
+import Typography from '../../Typography/Typography'
+import { ServiceCardProps } from '../Card.types'
+import { fadeIn } from '../Card.utils'
 
 const ServiceCard: React.FC<ServiceCardProps> = ({
   order,

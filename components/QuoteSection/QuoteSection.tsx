@@ -1,41 +1,13 @@
 import QuoteTextBlock from '@/components/QuoteTextBlock/QuoteTextBlock'
-import apolloClient from '@/lib/apolloClient'
-import previewClient from '@/lib/previewClient'
 import { cn } from '@/utils/utils'
-import { gql } from '@apollo/client'
 import { ContentfulLivePreview } from '@contentful/live-preview'
-import { draftMode } from 'next/headers'
 import Typography from '../Typography/Typography'
 import { QuoteSectionProps } from './QuoteSection.types'
 
-const GET_QUOTE_DATA = gql`
-  query GetData($preview: Boolean) {
-    landingPageQuoteCollection(limit: 1, preview: $preview) {
-      items {
-        sys {
-          id
-        }
-        quoteTitle
-        quoteText {
-          json
-        }
-        quoteAuthor
-      }
-    }
-  }
-`
-
-export default async function QuoteSection({ classNames }: QuoteSectionProps) {
-  const { isEnabled } = await draftMode()
-  const client = isEnabled ? previewClient : apolloClient
-
-  const { data } = await client.query({
-    query: GET_QUOTE_DATA,
-    variables: { preview: isEnabled },
-  })
-
-  const quoteItem = data?.landingPageQuoteCollection?.items?.[0]
-
+export default async function QuoteSection({
+  quoteItem,
+  ...classNames
+}: QuoteSectionProps) {
   return (
     <section
       className={cn(
