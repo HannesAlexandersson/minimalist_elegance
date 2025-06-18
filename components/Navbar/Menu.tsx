@@ -79,21 +79,41 @@ const Menu = ({ withBg = true, variant = 'light' }) => {
       >
         <Link href={'/'}>
           {variant === 'dark' ? (
-            <Image
-              src={navbarData.logoDark}
-              alt='corporate logo'
-              width={200 / 1.1}
-              height={36 / 1.1}
-              className='max-w-[130px] md:max-w-none'
-            />
+            <div className='relative flex items-center justify-center'>
+              <Image
+                src={navbarData.logoDark}
+                alt='corporate logo'
+                width={200 / 1.1}
+                height={36 / 1.1}
+                className='max-w-[130px] md:max-w-none'
+              />
+              <Image
+                src={navbarData.heroImage}
+                alt='hero logo image'
+                width={70}
+                height={70}
+                className='absolute top-1/2 left-1/2 z-[-1] -translate-x-1/2 -translate-y-1/2 object-center'
+                priority
+              />
+            </div>
           ) : (
-            <Image
-              src={navbarData.logo}
-              alt='corporate logo'
-              width={200 / 1.1}
-              height={36 / 1.1}
-              className='max-w-[130px] md:max-w-none'
-            />
+            <div className='relative flex items-center justify-center'>
+              <Image
+                src={navbarData.logo}
+                alt='corporate logo'
+                width={200 / 1.1}
+                height={36 / 1.1}
+                className='max-w-[130px] md:max-w-none'
+              />
+              <Image
+                src={navbarData.heroImage}
+                alt='hero image'
+                width={70}
+                height={70}
+                className='absolute top-1/2 left-1/2 z-[-1] -translate-x-1/2 -translate-y-1/2 object-center'
+                priority
+              />
+            </div>
           )}
         </Link>
         <div className='hidden xl:flex xl:items-center xl:justify-center xl:gap-5 xl:py-5 xl:pr-5'>

@@ -102,6 +102,8 @@ export default async function RootLayout({
     logoDark:
       navbarLogos.data.navbarLogotypeCollection?.items[0]?.logotypeDarkmode
         ?.url || '',
+    heroImage:
+      navbarLogos.data.heroSectionCollection?.items[0]?.heroImage?.url || '',
   }
   return (
     <html
