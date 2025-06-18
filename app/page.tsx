@@ -15,22 +15,6 @@ import TextBlock from '@/components/TextSections/TextSections'
 
 const GET_DATA = gql`
   query GetData($preview: Boolean) {
-    heroSectionCollection(limit: 1, preview: $preview) {
-      items {
-        heroTitle
-        heroText {
-          json
-        }
-        heroImage {
-          url
-        }
-        heroCtaPrimary
-        heroCtaSecondary
-        sys {
-          __typename
-        }
-      }
-    }
     frontPageTextSectionsCollection(limit: 5, preview: $preview) {
       items {
         sys {
@@ -58,6 +42,13 @@ const GET_DATA = gql`
         order
       }
     }
+    modelTextCollection(limit: 1, preview: $preview) {
+      items {
+        backgroundText {
+          url
+        }
+      }
+    }
   }
 `
 
@@ -72,7 +63,7 @@ export default async function Home() {
     },
   })
 
-  const heroData = data?.heroSectionCollection?.items[0]
+  const heroData = data?.modelTextCollection?.items[0]
   const frontPageTextSections = (data?.frontPageTextSectionsCollection?.items ??
     []) as BlockProps[]
 
@@ -103,14 +94,7 @@ export default async function Home() {
     <>
       <Menu withBg={true} />
       <main>
-        <Herosection
-          heroTitle={heroData?.heroTitle}
-          heroText={heroData?.heroText}
-          heroImage={heroData?.heroImage}
-          heroCtaPrimary={heroData?.heroCtaPrimary}
-          heroCtaSecondary={heroData?.heroCtaSecondary}
-          sys={heroData?.sys}
-        />
+        <Herosection backgroundText={heroData?.backgroundText?.url || ''} />
         <div className='section-contain'>
           {firstSection && (
             <CenterTextBlock

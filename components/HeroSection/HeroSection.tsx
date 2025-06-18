@@ -1,68 +1,51 @@
-import Button from '@/components/Button/Button'
-import Divider from '@/components/Divider/Divider'
-import Typography from '@/components/Typography/Typography'
+'use client'
+import dynamic from 'next/dynamic'
 import Image from 'next/image'
-import Link from 'next/link'
-//import { ContentfulLivePreview } from '@contentful/live-preview'
-import { HeroProps } from './HeroSection.types'
+import BackgroundCanvas from '../BackgroundCanvas/BackgroundCanvas'
 
-const Herosection = (data: HeroProps) => {
-  const { heroTitle, heroText, heroImage, heroCtaPrimary, heroCtaSecondary } =
-    data
+const FooterModel = dynamic(() => import('@/components/Model/ModelCanvas'), {
+  ssr: false,
+})
+interface HeroData {
+  backgroundText?: string
+}
+const Herosection = (heroData: HeroData) => {
+  const footerBackgroundText = heroData.backgroundText || ''
 
   return (
-    <section className='bg-primaryBg relative h-screen'>
-      <div className='absolute inset-0 flex items-center justify-center px-8'>
-        <Image
-          src={heroImage.url}
-          alt={heroTitle}
-          width={300}
-          height={300}
-          className='z-5 object-center'
-          priority
-        />
-      </div>
-      <div className='absolute inset-0 flex flex-col items-center justify-center'>
-        <Typography
-          variant='h1'
-          className='text-primaryText font-poppins mb-4 text-3xl font-normal md:text-4xl lg:text-[64px]'
-        >
-          {heroTitle}
-        </Typography>
-        <div className='mt-0 mb-6 max-w-2xl text-center'>
-          <Divider variant='gradient' />
+    <section className='bg-primaryBgDark relative z-0 h-screen pt-10'>
+      <div className='bg-primaryBgDark z-0 h-full w-full overflow-hidden'>
+        <div className='relative flex h-full min-h-[300px] w-full flex-col items-center justify-center'>
+          {/* Background Text */}
+          <Image
+            src={footerBackgroundText}
+            alt='Footer Background Text'
+            width={600}
+            height={600}
+            className='absolute top-15 left-1/2 z-1 -translate-x-1/2 object-contain'
+          />
+
+          {/* Background stars, filling space */}
+          <div className='absolute inset-0 z-5 h-full w-full'>
+            <BackgroundCanvas />
+          </div>
+
+          {/* 3D Model */}
+          <div className='relative z-10 h-[350px] w-full'>
+            <FooterModel />
+          </div>
         </div>
-        {heroText.json.content.map((item, index: number) => (
-          <Typography
-            key={index}
-            variant='p'
-            className='text-secondaryText font-inria-sherif mb-8 text-center text-lg font-normal text-wrap lg:text-[24px] lg:tracking-[1%] xl:text-[32px] xl:tracking-[2%]'
-          >
-            {item.content[0].value}
-          </Typography>
-        ))}
-        <div className='z-15 mt-20 flex flex-col justify-center gap-4 bg-none lg:mt-18 lg:flex-row'>
-          <Link href='/contact'>
-            <Button variant='primary' className='w-45'>
-              {heroCtaPrimary}
-            </Button>
-          </Link>
-          <Link href='/about'>
-            <Button variant='secondary' className='w-45'>
-              {heroCtaSecondary}
-            </Button>
-          </Link>
+
+        <div className='absolute bottom-0 z-10 w-full overflow-hidden'>
+          <Image
+            src='/images/wave.png'
+            alt='Background Image'
+            width={1400}
+            height={100}
+            className='z-99 w-full translate-y-[55px]'
+            priority
+          />
         </div>
-      </div>
-      <div className='absolute bottom-0 z-10 w-full overflow-hidden'>
-        <Image
-          src='/images/wave.png'
-          alt='Background Image'
-          width={1400}
-          height={100}
-          className='z-99 w-full'
-          priority
-        />
       </div>
     </section>
   )

@@ -1,10 +1,8 @@
 'use client'
 import Typography from '@/components/Typography/Typography'
 import { cn } from '@/utils/utils'
-import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import Link from 'next/link'
-import BackgroundCanvas from '../BackgroundCanvas/BackgroundCanvas'
 import {
   FooterProps,
   SectionContentProps,
@@ -13,10 +11,6 @@ import {
   SocialMediaSection,
   TextSection,
 } from './Footer.types'
-
-const FooterModel = dynamic(() => import('@/components/Model/ModelCanvas'), {
-  ssr: false,
-})
 
 const Section = ({ children, ...props }: SectionProps) => {
   return (
@@ -52,7 +46,6 @@ Section.Content = Content
 
 const Footer = ({ footerData, ...props }: FooterProps) => {
   const footerLogo = footerData.logo[0]?.footerLogo?.url || ''
-  const footerBackgroundText = footerData.backgroundText || ''
 
   return (
     <footer {...props} className='bg-primaryBg text-primaryText'>
@@ -146,29 +139,6 @@ const Footer = ({ footerData, ...props }: FooterProps) => {
                 )}
               </div>
             ))}
-          </div>
-        </div>
-      </div>
-
-      <div className='bg-primaryBgDark z-0 w-full'>
-        <div className='relative flex min-h-[300px] w-full flex-col items-center justify-center'>
-          {/* Background Text */}
-          <Image
-            src={footerBackgroundText}
-            alt='Footer Background Text'
-            width={400}
-            height={400}
-            className='absolute top-5 left-1/2 z-1 -translate-x-1/2 object-contain'
-          />
-
-          {/* Background stars, filling space */}
-          <div className='absolute inset-0 z-5 h-full w-full'>
-            <BackgroundCanvas />
-          </div>
-
-          {/* 3D Model */}
-          <div className='relative z-10 h-[200px] w-full'>
-            <FooterModel />
           </div>
         </div>
       </div>
