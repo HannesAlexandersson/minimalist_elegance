@@ -25,3 +25,18 @@ export const fadeIn = (
     },
   }
 }
+
+export const staggerContainer = (
+  staggerChildren: number,
+  delayChildren: number,
+): Variants => {
+  return {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: staggerChildren,
+        delayChildren: delayChildren,
+      },
+    },
+  }
+}

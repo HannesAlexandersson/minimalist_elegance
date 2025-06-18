@@ -32,7 +32,7 @@ export const GET_FEATURES = gql`
         }
       }
     }
-    featureCardsCollection(limit: 5, preview: $preview) {
+    featureCardsCollection(limit: 10, preview: $preview) {
       items {
         sys {
           id
@@ -43,6 +43,8 @@ export const GET_FEATURES = gql`
         }
         nameOfIcon
         order
+        price
+        nameOfIconColor
       }
     }
   }

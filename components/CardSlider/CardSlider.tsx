@@ -21,17 +21,17 @@ const CardSlider = ({ cardData, ...classNames }: CardSliderProps) => {
   }
 
   return (
-    <div className={cn(`relative w-full`, classNames)}>
+    <div className={cn(`relative w-full overflow-x-hidden`, classNames)}>
       {/* Arrow Buttons */}
       <button
         onClick={() => scroll('left')}
-        className='absolute top-1/2 left-2 z-10 -translate-y-1/2 rounded-full bg-white p-2 shadow-md'
+        className='absolute top-1/2 left-2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-white p-2 shadow-md'
       >
         <ChevronLeft />
       </button>
       <button
         onClick={() => scroll('right')}
-        className='absolute top-1/2 right-2 z-10 -translate-y-1/2 rounded-full bg-white p-2 shadow-md'
+        className='absolute top-1/2 right-2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-white p-2 shadow-md'
       >
         <ChevronRight />
       </button>
@@ -39,7 +39,7 @@ const CardSlider = ({ cardData, ...classNames }: CardSliderProps) => {
       {/* Scrollable Card Track */}
       <motion.div
         ref={scrollRef}
-        className='no-scrollbar flex w-full gap-4 overflow-x-auto px-10 py-6'
+        className='no-scrollbar flex w-full items-center gap-4 overflow-x-auto px-10 py-18 md:py-22'
         whileTap={{ cursor: 'grabbing' }}
       >
         {cardData.map(card => (
@@ -50,7 +50,9 @@ const CardSlider = ({ cardData, ...classNames }: CardSliderProps) => {
               nameOfIcon={card.nameOfIcon}
               order={card.order}
               sys={card.sys}
-              className='xs:w-[250px] min-h-[300px] w-full max-w-[442px]'
+              price={card.price}
+              nameOfIconColor={card.nameOfIconColor}
+              className='select-none'
             />
           </motion.div>
         ))}

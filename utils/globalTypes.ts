@@ -31,6 +31,8 @@ export interface CardSliderData {
   cardText: { json: RichTextDocument }
   nameOfIcon: string
   order: number
+  price?: string
+  nameOfIconColor?: string
 }
 
 export type QuoteTextBlockProps = {

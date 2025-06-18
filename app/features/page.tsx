@@ -1,3 +1,4 @@
+import Button from '@/components/Button/Button'
 import CardSlider from '@/components/CardSlider/CardSlider'
 import Menu from '@/components/Navbar/Menu'
 import PageTitle from '@/components/PageTitle/PageTitle'
@@ -11,6 +12,7 @@ import { CardSliderData, DataProps } from '@/utils/globalTypes'
 import { ContentfulLivePreview } from '@contentful/live-preview'
 import { draftMode } from 'next/headers'
 import Image from 'next/image'
+import Link from 'next/link'
 
 export const metadata = {
   title: 'Features',
@@ -56,6 +58,8 @@ const Features = async () => {
       nameOfIcon: card.nameOfIcon,
       order: card.order,
       sys: card.sys, // keep sys for Contentful Live Preview
+      price: card.price,
+      nameOfIconColor: card.nameOfIconColor,
     }))
     .sort((a, b) => a.order - b.order)
 
@@ -77,28 +81,36 @@ const Features = async () => {
             ))}
         </div>
       </main>
-      <div className='bg-primaryBg relative mb-10 flex flex-col py-12 md:mb-20 md:py-18 lg:py-24'>
+      <div className='bg-primaryBg relative mb-10 flex flex-col py-18 md:mb-20 md:py-24 lg:py-32'>
         <div className='absolute top-0 z-10 w-full overflow-hidden'>
           <Image
             src='/images/wave.png'
             alt='Background Image'
             width={1400}
             height={100}
-            className='z-99 w-full translate-y-[-10px] rotate-180 shadow-lg'
+            className='z-99 w-full translate-y-[-10px] rotate-180'
             priority
           />
         </div>
         {centreTextMapped && (
-          <CenterTextBlock
-            className='my-8 px-10 md:px-20 lg:my-10'
-            block={centreTextMapped}
-            showImage={false}
-            {...ContentfulLivePreview.getProps({
-              entryId: data?.frontPageTextSectionsCollection?.items[0]?.sys?.id,
-              fieldId: 'paragraph',
-              locale: 'sv-SE',
-            })}
-          />
+          <>
+            <CenterTextBlock
+              className='my-8 px-10 md:px-20'
+              block={centreTextMapped}
+              showImage={false}
+              {...ContentfulLivePreview.getProps({
+                entryId:
+                  data?.frontPageTextSectionsCollection?.items[0]?.sys?.id,
+                fieldId: 'paragraph',
+                locale: 'sv-SE',
+              })}
+            />
+            <div className='flex items-center justify-center'>
+              <Button variant='primary' size='sm'>
+                <Link href='/contact'>Boka</Link>
+              </Button>
+            </div>
+          </>
         )}
         {cardData && <CardSlider cardData={cardData} />}
         <div className='absolute bottom-0 z-10 w-full overflow-hidden'>
