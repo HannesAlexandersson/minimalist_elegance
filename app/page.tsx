@@ -83,7 +83,7 @@ export default async function Home() {
           )}
           <CardSection className='my-4 lg:my-6' cardsData={cardsData} />
         </div>
-        <QuoteSection classNames='my-8 lg:my-10' quoteItem={quoteItem} />
+        <QuoteSection className='my-8 lg:my-10' quoteItem={quoteItem} />
         <div className='section-contain'>
           {otherSections &&
             otherSections.map(block => (

@@ -6,13 +6,15 @@ import { QuoteSectionProps } from './QuoteSection.types'
 
 export default async function QuoteSection({
   quoteItem,
-  ...classNames
+  className,
+  ...props
 }: QuoteSectionProps) {
   return (
     <section
       className={cn(
         'flex w-full flex-col items-center justify-center gap-7 bg-gradient-to-b from-[#6B62CC] via-[#9B53CC] to-[#CB43CB] px-4 py-6 md:px-6 md:py-8 lg:min-h-[718px] lg:px-10 lg:py-10',
-        classNames,
+        className,
+        { ...props },
       )}
     >
       {quoteItem?.quoteText && (
