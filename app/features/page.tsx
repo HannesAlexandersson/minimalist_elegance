@@ -106,8 +106,8 @@ const Features = async () => {
               })}
             />
             <div className='flex items-center justify-center'>
-              <Button variant='primary' size='sm'>
-                <Link href='/contact'>Boka</Link>
+              <Button variant='primary' size='sm' className='rounded-lg'>
+                <Link href='/contact'>Boka nu</Link>
               </Button>
             </div>
           </>
