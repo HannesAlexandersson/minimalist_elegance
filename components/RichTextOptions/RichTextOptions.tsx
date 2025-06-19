@@ -142,6 +142,34 @@ export const richTextOptions = {
     [BLOCKS.HR]: () => {
       return <hr className='my-4' />
     },
+    [BLOCKS.TABLE]: (node: Node, children: ReactNode) => {
+      const key = `table-${keyCounter++}`
+      return (
+        <table key={key} className='w-full border-collapse'>
+          <tbody>{children}</tbody>
+        </table>
+      )
+    },
+    [BLOCKS.TABLE_ROW]: (node: Node, children: ReactNode) => {
+      const key = `table-row-${keyCounter++}`
+      return <tr key={key}>{children}</tr>
+    },
+    [BLOCKS.TABLE_CELL]: (node: Node, children: ReactNode) => {
+      const key = `table-cell-${keyCounter++}`
+      return (
+        <td key={key} className='border border-gray-300 p-2'>
+          {children}
+        </td>
+      )
+    },
+    [BLOCKS.TABLE_HEADER_CELL]: (node: Node, children: ReactNode) => {
+      const key = `table-header-cell-${keyCounter++}`
+      return (
+        <th key={key} className='border border-gray-300 bg-gray-100 p-2'>
+          {children}
+        </th>
+      )
+    },
   },
   renderMark: {
     [MARKS.BOLD]: (text: ReactNode) => (

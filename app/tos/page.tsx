@@ -20,7 +20,6 @@ const tos = async () => {
   })
 
   const tosContent = data?.termsOfServiceCollection?.items
-  console.log('tosContent', tosContent)
 
   return (
     <>

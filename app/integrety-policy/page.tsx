@@ -8,7 +8,7 @@ import { ContentfulLivePreview } from '@contentful/live-preview'
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
 import { draftMode } from 'next/headers'
 
-const tos = async () => {
+const policy = async () => {
   const { isEnabled } = await draftMode()
   const client = isEnabled ? previewClient : apolloClient
 
@@ -20,7 +20,6 @@ const tos = async () => {
   })
 
   const policyContent = data?.integretyPolicyCollection?.items
-  console.log('policyContent', policyContent)
 
   return (
     <>
@@ -30,14 +29,14 @@ const tos = async () => {
         {policyContent && (
           <article
             {...ContentfulLivePreview.getProps({
-              entryId: policyContent?.sys?.id,
+              entryId: policyContent[0]?.sys?.id,
               fieldId: 'policy',
               locale: 'en-US',
             })}
             className='my-16 px-4 md:my-32'
           >
             {documentToReactComponents(
-              policyContent[0].termsOfService.json,
+              policyContent[0].policy.json,
               richTextOptions,
             )}
           </article>
@@ -46,4 +45,4 @@ const tos = async () => {
     </>
   )
 }
-export default tos
+export default policy
