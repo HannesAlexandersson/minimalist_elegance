@@ -25,15 +25,15 @@ const CardSlider = ({ cardData, ...classNames }: CardSliderProps) => {
       {/* Arrow Buttons */}
       <button
         onClick={() => scroll('left')}
-        className='absolute top-1/2 left-2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-white p-2 shadow-md'
+        className='bg-secondaryAccent hover:bg-primaryAccent absolute top-1/2 left-2 z-10 -translate-y-1/2 cursor-pointer rounded-full p-2 shadow-md'
       >
-        <ChevronLeft />
+        <ChevronLeft color='white' />
       </button>
       <button
         onClick={() => scroll('right')}
-        className='absolute top-1/2 right-2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-white p-2 shadow-md'
+        className='bg-secondaryAccent hover:bg-primaryAccent absolute top-1/2 right-2 z-10 -translate-y-1/2 cursor-pointer rounded-full p-2 shadow-md'
       >
-        <ChevronRight />
+        <ChevronRight color='white' />
       </button>
 
       {/* Scrollable Card Track */}

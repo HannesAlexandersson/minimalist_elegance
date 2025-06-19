@@ -23,7 +23,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
   return (
     <Tilt
       className={cn(
-        `bg-primaryBg xs:w-[250px] flex min-h-[300px] w-full max-w-[442px] shrink-0 flex-col items-center justify-center rounded-4xl border-none shadow-2xl`,
+        `bg-secondaryBg flex min-h-[300px] w-[80vw] max-w-[350px] shrink-0 flex-col items-center justify-center rounded-4xl border-none shadow-2xl`,
         className,
         { props },
       )}
@@ -41,7 +41,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
           />
           <Typography
             variant='h3'
-            className='text-primaryText text-center text-[28px] font-bold'
+            className='text-primaryText font-bebas text-center text-[28px] font-bold'
           >
             {cardTitle}
           </Typography>
@@ -50,7 +50,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
               {price}kr / månad
             </Typography>
           )}
-          <div className='text-primaryText text-left'>
+          <div className='text-primaryText font-inria-sherif flex flex-col items-start text-left text-[16px]'>
             {cardText &&
               documentToReactComponents(cardText.json, richTextOptions)}
           </div>
