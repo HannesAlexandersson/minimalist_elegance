@@ -78,10 +78,10 @@ const TextBlock: React.FC<TextBlockProps> & {
         <Image
           src={block.sectionImage.url}
           alt='Bild för text blocket'
-          width={3120}
-          height={1760}
+          width={1760}
+          height={993}
           quality={80}
-          className='aspect-square h-full rounded-lg object-cover object-center'
+          className='h-full rounded-lg object-cover object-center'
           {...ContentfulLivePreview.getProps({
             assetId: block?.sys?.id ?? '',
             fieldId: 'logos',

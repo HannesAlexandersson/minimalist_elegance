@@ -6,5 +6,5 @@ export interface QuoteSectionProps {
     quoteText: { json: RichTextDocument }
     quoteAuthor: string
   }
-  classNames?: string
+  className?: string
 }

@@ -295,9 +295,9 @@
 
     --primaryModelAccent: #f3e1c7;
 
-    --font-poppins: 'Poppins', 'Bebas Neue', sans-serif;
-    --font-bebas: 'Bebas Neue', 'Poppins', sans-serif;
-    --font-inria-sherif: 'Inria Serif', sans-serif;
+    --poppins: 'Poppins', 'Bebas Neue', sans-serif;
+    --bebas: 'Bebas Neue', 'Poppins', sans-serif;
+    --inria-sherif: 'Inria Serif', sans-serif;
 
   }
 }
