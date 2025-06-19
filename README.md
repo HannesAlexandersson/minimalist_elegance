@@ -1,3 +1,8 @@
+### Alender&Son 
+Alexander&son is a webservice company who provides affordable website solutions by premade template website that are ready-for-delivery out the box. All thats needed is a CMS to connect up to the webapp and the customer is good to go. Check out our offers at [Alexander&Son](https://alexanderochson.com).
+
+
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
@@ -34,3 +39,6 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
